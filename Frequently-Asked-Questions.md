@@ -1,0 +1,21 @@
+# List of Frequently Asked Questions (FAQ)
+
+- How do I report a bug?
+- Feel free to send a message to [pyamg-user](http://groups.google.com/group/pyamg-user) or submit a [bug report](http://code.google.com/p/pyamg/issues/list) (or both).
+- I have a question that isn't answered here, where go for help?
+- Send a message to [pyamg-user](http://groups.google.com/group/pyamg-user).
+- How do I contact the PyAMG developers?
+- Send a message to [pyamg-user](http://groups.google.com/group/pyamg-user).
+- How do I cite PyAMG?
+- See [- I'd like to know more about AMG.  What references and resources do you recommend?
+- _A Multigrid Tutorial_, by Briggs, Henson, !McCormick ([http://books.google.com/books?id=oSTGBm64o1AC&dq=%22A%20Multigrid%20Tutorial%22&source=gbs_similarbooks Google Books](CitingPyAMG])) ([slides](https://computation.llnl.gov/casc/people/henson/mgtut/ps/mgtut.pdf))
+- *Multigrid* by Trottenberg, Oosterlee, Schuller ([Google Books](http://books.google.com/books?id=-og1wD-Nx_wC&dq=%22A%20Multigrid%20Tutorial%22&source=gbs_similarbooks))
+- [MGNet](http://www.mgnet.org/)
+- *Algebraic Multigrid By Smoothed Aggregation For Second And Fourth Order Elliptic Problems* by Vanek , Mandel, Brezina [CiteSeer](http://citeseer.ist.psu.edu/viewdoc/summary?doi=10.1.1.30.5161)
+- Refer to docstrings for more specific references.
+- I'd like to know more about iterative methods.  What references and resources do you recommend?
+- [Iterative methods for sparse linear systems](http://www-users.cs.umn.edu/~saad/books.html)
+- Where can I find examples of how to use PyAMG?
+- First follow the [[Tutorial]]
+- Then look at the [[Examples]]
+- See the [Online Documentation](http://pyamg.googlecode.com/svn/branches/1.0.x/Docs/html/index.html) for help with specific classes and functions
