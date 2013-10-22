@@ -1,1 +1,0 @@
-To explore the online documentation go to the [pages](https://github.com/pyamg/pyamg/wiki/_pages) tab above
