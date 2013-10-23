@@ -1,4 +1,4 @@
-## Prerequisites
+### Prerequisites
 
 PyAMG requires the following packages:
 - [NumPy](http://www.numpy.org) 1.4.1 or later
@@ -27,7 +27,7 @@ While the above prerequisites can each be installed from source, there are simpl
 
 Refer to the [SciPy website](http://www.scipy.org/Download) for NumPy and SciPy installation methods.  Please contact [pyamg-user](http://groups.google.com/group/pyamg-user) if you would like to contribute a binary package or installer for your platform.
 
-## Installing PyAMG from Source
+### Installing PyAMG from Source
 
 - [Download Source Code](https://github.com/pyamg/pyamg/zipball/master)
 - Install PyAMG 
@@ -68,3 +68,21 @@ Refer to the [SciPy website](http://www.scipy.org/Download) for NumPy and SciPy 
         Ran 191 tests in 87.782s
 
         OK
+
+### Installing to a local directory 
+
+On Linux systems we usually install PyAMG with
+
+        cd pyamg
+        python setup.py build
+        sudo python setup.py install
+
+which places PyAMG in the standard site-packages directory (e.g. `/usr/local/lib/python2.5/site-packages/pyamg`).  However, if you lack super-user access on your system (i.e. you cannot `sudo`) then you'll need to install PyAMG to a local directory.  For example
+
+        mkdir $HOME/.local
+        cd pyamg
+        python setup.py build
+        python setup.py install --home=$HOME/.local
+        export PYTHONPATH=$HOME/.local/lib/python2.6/site-packages/
+
+installs PyAMG to a `$HOME/.local/lib/python2.6/site-packages/` and adds the local site-packages directory to the list of directories to search for python packages.
