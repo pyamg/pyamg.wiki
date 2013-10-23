@@ -1,4 +1,4 @@
-# How to cite PyAMG
+#### How to cite PyAMG
 
 Please use the following BibTeX entry when citing PyAMG
 
