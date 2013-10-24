@@ -1,4 +1,4 @@
-### Release notes and change list for v2.0
+### v2.0
 
 - A number of bug changes and minor enhancements
 - Added support for Complex Matrices (see Examples/Complex)
@@ -9,7 +9,7 @@
 and attempts at diagnosing the matrix for the optimal solver.
 - Added support for nonsymmetric matrices (see Examples/Nonsymmetric)
 
-### Release notes and change list for v2.1, July 29, 2013
+### v2.1, July 29, 2013
 - A number of bug changes and minor enhancements
 - Improved pep8 compliance
 - Improved structure of the smoothed aggregation, rootnode and ruge_stuben solvers
