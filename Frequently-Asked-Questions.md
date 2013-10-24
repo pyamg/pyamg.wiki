@@ -1,5 +1,3 @@
-# List of Frequently Asked Questions (FAQ)
-
 - How do I report a bug?
     - Feel free to send a message to [pyamg-user](http://groups.google.com/group/pyamg-user) or submit a [bug report](https://github.com/pyamg/pyamg/issues?state=open) (or both).
 - I have a question that isn't answered here, where go for help?
