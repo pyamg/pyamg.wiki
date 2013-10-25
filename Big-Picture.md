@@ -13,10 +13,10 @@ AMG is a multilevel technique for solving large-scale linear systems with optima
 - Conformance to Python conventions and modularity of design allows libraries, like PyAMG, to leverage these components without creating fragile dependencies
 
 ### PyAMG Software Ecosystem
-![Software Ecosystem Diagram](Images/SoftwareEcosystem_Small.png)
+[[https://raw.github.com/wiki/pyamg/pyamg/Images/SoftwareEcosystem_Small.png|width=500px|alt=Software Ecosystem Diagram]]
 
 ### PyAMG Application Anatomy
-![Application Anatomy Diagram](Images/ApplicationAnatomy_Small.png)
+[[https://raw.github.com/wiki/pyamg/pyamg/Images/ApplicationAnatomy_Small.png|width=625px|alt=Application Anatomy Diagram]]
 
 ### Hybrid Language Approach with Python
 
