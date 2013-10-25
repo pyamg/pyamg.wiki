@@ -1,18 +1,15 @@
-# Short examples for PyAMG
+This page contains a collection of short examples for PyAMG.
+The source code for these **(and more)** examples is available in the
+[pyamg-examples](https://github.com/pyamg/pyamg-examples) repository.
 
-The source code for these examples is available in the [Downloads](http://code.google.com/p/pyamg/downloads/list) section.
+### Blackbox Solver
 
-Collection of demos highlighting features of PyAMG and examples of use.
+[demo.py](https://github.com/pyamg/pyamg-examples/blob/master/Blackbox/demo.py)
 
-<wiki:toc max_depth="2" />
+This demo highlights using PyAMG's blackbox module, which is designed to solve an arbitrary system Ax.  The matrix A can be non-Hermitian, indefinite, Hermitian positive-definite, etc...  Generic and robust settings for smoothed_aggregation_solver(..) are used to invert A.  If blackbox.solve() fails to solve your system well, look at the Detecting_Best_Solver example below for guidance on automatically finding better parameter settings.
 
-# Blackbox Solver
+To use blackbox.solve(), all you need is a matrix and a right-hand-side.
 
-[demo.py](http://code.google.com/p/pyamg/source/browse/branches/2.0.x/Examples/Blackbox/demo.py)
-
-This demo highlights using PyAMG's <tt>blackbox</tt> module, which is designed to solve an arbitrary system Ax=b.  The matrix A can be non-Hermitian, indefinite, Hermitian positive-definite, etc...  Generic and robust settings for smoothed_aggregation_solver(..) are used to invert A.  If <tt>blackbox.solve</tt> fails to solve your system well, look at the [Detecting Best Solver](#Detecting_Best_Solver) example below for guidance on automatically finding better parameter settings.
-
-To use <tt>blackbox.solve</tt>, all you need is a matrix and a right-hand-side.
     from numpy import arange, array           
     from pyamg import solve               
     from pyamg.gallery import poisson 
@@ -20,7 +17,9 @@ To use <tt>blackbox.solve</tt>, all you need is a matrix and a right-hand-side.
     A = poisson((n,n),format='csr')         
     b = array(arange(A.shape[0]), dtype=float)
     x = solve(A,b,verb=True,tol=1e-8)
+
 produces the output
+
     Detected a hermitian matrix
       maxiter = 400
       iteration 1
@@ -30,25 +29,29 @@ produces the output
       iteration 8
     Residual reduction ||r_k||/||r_0|| = 1.12e-07
 
-----
+***
 
-# Smoothed Aggregation AMG
+### Smoothed Aggregation AMG
 
-## Aggregation
+### Aggregation
 
-[demo.py](http://code.google.com/p/pyamg/source/browse/branches/2.0.x/Examples/Aggregation/demo.py)
+[demo.py](https://github.com/pyamg/pyamg-examples/blob/master/Aggregation/demo.py)
 
 The first level aggregates in AMG based on smoothed aggregation are depicted in this example.  An example mesh and adjacency mesh is loaded from square.mat, the smoothed_aggregation_solver is called, and the first level aggregates are plotted with draw.py.  Notice from the result, that most groupings encompass entire groups of elements in the underlying mesh.  Still, there are a few aggregates that yields "strings" in the aggregation, often impacting performance.
 
-[## One Dimensional Problem
+[[https://raw.github.com/wiki/pyamg/pyamg/Images/Aggregation-1.png|width=500px|alt=Aggregation]]
 
-[http://code.google.com/p/pyamg/source/browse/branches/2.0.x/Examples/OneDimension/demo.py demo.py](http://pyamg.googlecode.com/svn/wiki/ExamplesResults/Aggregation.png])
+### One Dimensional Problem
+
+[demo.py](https://github.com/pyamg/pyamg-examples/blob/master/OneDimension/demo.py)
 
 This example is to illustrate the effect, in 1D, of smoothed aggregation on tentative prolongation operators.  Each of the aggregates (groups of three in this case) are plotted with their corresponding (smoothed) basis functions.
 
-[## Visualizing Aggregation
+[[https://raw.github.com/wiki/pyamg/pyamg/Images/OneDimension.png|width=500px|alt=Aggregation]]
 
-[http://code.google.com/p/pyamg/source/browse/branches/2.0.x/Examples/VisualizingAggregation/demo1.py demo1.py](http://pyamg.googlecode.com/svn/wiki/ExamplesResults/OneDimension.png])
+### Visualizing Aggregation
+
+[http://code.google.com/p/pyamg/source/browse/branches/2.0.x/Examples/VisualizingAggregation/demo1.py demo1.py]
 
 [demo2.py](http://code.google.com/p/pyamg/source/browse/branches/2.0.x/Examples/VisualizingAggregation/demo1.py)
 
@@ -67,7 +70,7 @@ In these two example we show how to use the pyamg.vis module to display aggregat
 
 [[http://pyamg.googlecode.com/svn/wiki/ExamplesResults/VisualizingAggregation2.png](http://pyamg.googlecode.com/svn/wiki/ExamplesResults/VisualizingAggregation1.png])
 
-## Detecting Best Solver
+### Detecting Best Solver
 
 [demo.py](http://code.google.com/p/pyamg/source/browse/branches/2.0.x/Examples/SolverDiagnostics/demo.py)
 
