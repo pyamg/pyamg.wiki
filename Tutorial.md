@@ -1,4 +1,5 @@
-First import PyAMG (the others are used later):
+This is a short PyAMG tutorial, and a good place to start familiarizing 
+yourself with the package. First import PyAMG (the others are used later):
 
     import scipy
     import numpy
