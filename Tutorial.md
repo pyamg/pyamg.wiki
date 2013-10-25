@@ -115,4 +115,4 @@ Plotting the residuals
 
 ### Result
 
-![Example Convergence](Images/example_convergence.png)
+[[https://raw.github.com/wiki/pyamg/pyamg/Images/example_convergence.png|width=550px|alt=Example Convergence]]
