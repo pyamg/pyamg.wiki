@@ -391,7 +391,7 @@ The output should be similar to
 [demo_anisotropic_scalability.py](https://github.com/pyamg/pyamg-examples/blob/master/Diffusion/demo_anisotropic_scalability.py)   
 [demo_strength_measures.py](https://github.com/pyamg/pyamg-examples/blob/master/Diffusion/demo_strength_measures.py)
 
-There are three examples in this directory that illustrate typical measures for multigrid convergence.  First, demo_anisotropic_convergence.py, considers a rotated, anisotropic diffusion problem from the pyamg gallery.  The multigrid hierarchy is printed
+There are three examples in this directory that illustrate typical measures for multigrid convergence.  First, [demo_anisotropic_convergence.py](https://github.com/pyamg/pyamg-examples/blob/master/Diffusion/demo_anisotropic_convergence.py), considers a rotated, anisotropic diffusion problem from the pyamg gallery.  The multigrid hierarchy is printed
 
     ```
                  Levels: 7
@@ -413,7 +413,7 @@ There are three examples in this directory that illustrate typical measures for 
 
 and shows high cycle complexities and high work-per-digit-accuracy for this problem (due to the rotated anisotropy).  The residual history that is plotted, indicates that convergence is eventually stable, with an average geometric convergence factor around 0.45.  The instantaneous and running average convergence factors are also printed in order to show that not all measures reflect performance.
 
-Second, demo_anisotropic_scalability.py, considers again a rotated anisotropic diffusion problem from the pyamg gallery, but focus of this test is on scalability as the problem size increases.  The problem increases from 100^2 to 600^2 on a regular grid.  The results display the computed convergence factor and computed total work-per-digit-accuracy (and several other metrics):
+Second, [demo_anisotropic_scalability.py](https://github.com/pyamg/pyamg-examples/blob/master/Diffusion/demo_anisotropic_scalability.py), considers again a rotated anisotropic diffusion problem from the pyamg gallery, but focus of this test is on scalability as the problem size increases.  The problem increases from 100^2 to 600^2 on a regular grid.  The results display the computed convergence factor and computed total work-per-digit-accuracy (and several other metrics):
 
     ```
         n     |    nnz    |   rho   |   OpCx  |   Work  
@@ -428,7 +428,7 @@ Second, demo_anisotropic_scalability.py, considers again a rotated anisotropic d
 
 We see that scalability is acheived in this situation.  Tuning the parameters of the rotation and anisotropy impact scalability.
 
-Third, demo_strength_measures.py, considers different strength measures in the SA-AMG setup phase.  In particular, the Classic Strength Measure is compared to the Evolution Measure.  For this example we see that total work is reduced by using the later measure as the basis for forming aggregates:
+Third, [demo_strength_measures.py](https://github.com/pyamg/pyamg-examples/blob/master/Diffusion/demo_strength_measures.py), considers different strength measures in the SA-AMG setup phase.  In particular, the Classic Strength Measure is compared to the Evolution Measure.  For this example we see that total work is reduced by using the later measure as the basis for forming aggregates:
 
     ```
            Classic Strength Measure DropTol = 0.00       
