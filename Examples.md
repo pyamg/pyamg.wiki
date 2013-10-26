@@ -452,19 +452,43 @@ Third, [demo_strength_measures.py](https://github.com/pyamg/pyamg-examples/blob/
 
 [driver.py](https://github.com/pyamg/pyamg-examples/blob/master/LinearElasticity/driver.py)
 
-We consider the 2D linear elasticity problem from the pyamg gallery in this example.  Three near null space modes are fed to the smoothed_aggregation_solver (relating to rotation and two types of translation).  SA-AMG is ideal for this problem and the results are apparent.  Very low operator complexities and the convergence is quick:
+We consider the 2D linear elasticity problem from the pyamg gallery in this example.  Three near null space modes are fed to the smoothed_aggregation_solver (relating to rotation and two types of translation).  SA-AMG is ideal for this problem and the results are apparent.  Very low operator complexities and the convergence is quick, whether you choose the rootnode or smoothed aggregation solver.  If you choose smoothed aggregation, you get
 
     ```
-    Number of Levels:     4
+    ---Convergence Summary---------------------------------------
+
+                 Levels: 4
+       Cycle Complexity:  2.558
     Operator Complexity:  1.280
-    Grid Complexity:      1.191
-    Coarse Solver:        'pinv2'
-      level   unknowns     nonzeros
-        0        80000      1430416 [78.10%]
-        1        13467       356409 [19.46%]
-        2         1587        40401 [ 2.21%]
-        3          192         4356 [ 0.24%]
+        Grid Complexity:  1.191
+    avg geo conv factor:  0.343
+                   work:  5.503
+
+    level   unknowns     nnz
+       0    80000        1430416    [78.10%]
+       1    13467        356409     [19.46%]
+       2    1587         40401      [ 2.21%]
+       3    192          4356       [ 0.24%]
+
+    ---Convergence Summary (verbose)-----------------------------
+                Factors:
+    iter       Factor     A-Mean     G-Mean     Work      
+    0         
+    1          0.902      0.902      0.950      113.849   
+    2          0.307      0.604      0.652      13.752    
+    3          0.304      0.504      0.539      9.521     
+    4          0.303      0.454      0.480      8.024     
+    ...
+    ...
+    19         0.315      0.340      0.346      5.545     
+    20         0.316      0.339      0.344      5.523     
+    21         0.317      0.338      0.343      5.503     
     ```
+
+with a convergence plot of
+
+[[https://raw.github.com/wiki/pyamg/pyamg/Images/LinearElasticity.png|width=480px|alt=Aggregation]]
+
 
 #### Dolfin Formulation
 
