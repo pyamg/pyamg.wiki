@@ -466,8 +466,6 @@ We consider the 2D linear elasticity problem from the pyamg gallery in this exam
         3          192         4356 [ 0.24%]
     ```
 
-[[https://raw.github.com/wiki/pyamg/pyamg/Images/LinearElasticity.png|width=450px|alt=Aggregation]]
-
 #### Dolfin Formulation
 
 [demo.py](https://github.com/pyamg/pyamg-examples/blob/master/DolfinFormulation/demo.py)
