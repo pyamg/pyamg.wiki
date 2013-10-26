@@ -2,6 +2,16 @@ This page contains a collection of short examples for PyAMG.
 The source code for these **(and more)** examples is available in the
 [pyamg-examples](https://github.com/pyamg/pyamg-examples) repository.
 
+### Table of Contents
+- **<a href="#Blackbox Solver">Blackbox Solver</a>**
+- **<a href="#Smoothed Aggregation AMG">Smoothed Aggregation AMG</a>**
+- **<a href="#Classical AMG">Classical AMG</a>**
+- **<a href="#Rootnode AMG">Rootnode AMG</a>**
+- **<a href="#Finite Elements">Finite Elements</a>**
+- **<a href="#Preconditioning">Preconditioning</a>**
+- **<a href="#Other Applications">Other Applications</a>**
+
+<a name="Blackbox Solver"></a> 
 ### Blackbox Solver
 
 [demo.py](https://github.com/pyamg/pyamg-examples/blob/master/Blackbox/demo.py)
@@ -36,6 +46,7 @@ produces the output
 ***
 ***
 
+<a name="Smoothed Aggregation AMG"></a> 
 ### Smoothed Aggregation AMG
 
 #### Aggregation
@@ -259,6 +270,7 @@ The smoothed aggregation solver supports nonsymmetric (i.e., non-Hermitian) and 
 ***
 ***
 
+<a name="Classical AMG"></a> 
 ### Classical AMG
 
 #### Coarse Fine Splitting
@@ -307,6 +319,7 @@ The C/F splitting---i.e. the splitting of indices into strictly coarse nodes and
 ***
 ***
 
+<a name="Rootnode AMG"></a> 
 ### Rootnode AMG
 
 The rootnode_solver is a mixture of both classical and aggregation-based approaches to AMG, with the intent to combine their strengths, while minimizing their respective drawbacks.  As a result, this solver is more robust for some problem types, especially anisotropic diffusion.
@@ -368,6 +381,7 @@ The output should be similar to
 ***
 ***
 
+<a name="Finite Elements"></a> 
 ### Finite Elements
 
 #### Diffusion
@@ -479,6 +493,7 @@ We use the package FiPy in this example to construct a finite volume discretizat
 ***
 ***
 
+<a name="Preconditioning"></a> 
 ### Preconditioning
 
 #### Krylov Methods
@@ -500,6 +515,7 @@ We use in this example a Smoothed Aggregation AMG method to precondition the LOB
 ***
 ***
 
+<a name="Other Applications"></a> 
 ### Other Applications
 
 #### Graph Partitioning
