@@ -330,10 +330,15 @@ In terms of use, the interface to pyamg.aggregation.rootnode_solver(...) is iden
 
 [demo.py](https://github.com/pyamg/pyamg-examples/blob/master/Rootnode/demo.py)
 
-This example compares the rootnode coarsening to classical AMG's coarsening [Coarse Fine Splitting Example](Coarse_Fine_Splitting) and to smoothed aggregation's coarsening ([Aggregation Example](#Aggregation)).  The rootnode approach mixes classical AMG and smoothed aggregation, and hence has an associated C/F splitting that splits the indices into strictly coarse (C) nodes and strictly fine (F) nodes, and also has an associated aggregation that disjointly splits the nodes into strongly connected neighborhoods.  Essentially, each aggregate has one "root" C-node associated with it, that is injected between the fine and coarse grids.
+This example compares the rootnode coarsening to classical AMG's coarsening (see the Coarse Fine Splitting Example) and to smoothed aggregation's coarsening ( see the Aggregation Example).  The rootnode approach mixes classical AMG and smoothed aggregation, and hence has an associated C/F splitting that splits the indices into strictly coarse (C) nodes and strictly fine (F) nodes, and also has an associated aggregation that disjointly splits the nodes into strongly connected neighborhoods.  Essentially, each aggregate has one "root" C-node associated with it, that is injected between the fine and coarse grids.
 
 An example mesh and adjacency graph is loaded from square.mat, and the rootnode_solver is initiated.  Then, the first-level C/F splitting and the first-level aggregation are plotted. Coarse nodes are highlighted red, while fine nodes are highlighted blue. We can also print the multilevel object,
 
+[[https://raw.github.com/wiki/pyamg/pyamg/Images/rootnode_aggregation.png|width=380px|alt=Aggregation]]
+[[https://raw.github.com/wiki/pyamg/pyamg/Images/rootnode_CF.png|width=380px|alt=Aggregation]]
+
+
+When we examine the C/F splitting, we find it to contain far fewer coarse nodes than for classical AMG.  In general, this fewer number of coarse nodes is compensated by having a somewhat denser interpolation operator than for classical AMG.
     ```python
     print mls
     ```
@@ -349,11 +354,6 @@ yields
         1           25          233 [15.79%]
     ```
 
-When we examine the C/F splitting, we find it to contain far fewer coarse nodes than for classical AMG.  In general, this fewer number of coarse nodes is compensated by having a somewhat denser interpolation operator than for classical AMG.
-
-Last, we examine the associated aggregation, finding each aggregate has one associated "root" C-node in red.
-[[https://raw.github.com/wiki/pyamg/pyamg/Images/rootnode_aggregation.png|width=380px|alt=Aggregation]]
-[[https://raw.github.com/wiki/pyamg/pyamg/Images/rootnode_CF.png|width=380px|alt=Aggregation]]
 
 #### Simple Example
 
