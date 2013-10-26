@@ -34,6 +34,7 @@ produces the output
     ```
 
 ***
+***
 
 ### Smoothed Aggregation AMG
 
@@ -43,7 +44,7 @@ produces the output
 
 The first level aggregates in AMG based on smoothed aggregation are depicted in this example.  An example mesh and adjacency mesh is loaded from square.mat, the smoothed_aggregation_solver is called, and the first level aggregates are plotted with draw.py.  Notice from the result, that most groupings encompass entire groups of elements in the underlying mesh.  Still, there are a few aggregates that yields "strings" in the aggregation, often impacting performance.
 
-[[https://raw.github.com/wiki/pyamg/pyamg/Images/Aggregation-1.png|width=500px|alt=Aggregation]]
+[[https://raw.github.com/wiki/pyamg/pyamg/Images/Aggregation-1.png|width=450px|alt=Aggregation]]
 
 #### One Dimensional Problem
 
@@ -72,7 +73,7 @@ Start [Paraview](http://www.paraview.org/paraview/resources/software.php):
 - under display in the object inspector: increase line width to see line aggregates (if present)
 - under display in the object inspector: increase point size to see point aggregates (if present)
 
-[[https://raw.github.com/wiki/pyamg/pyamg/Images/VisualizingAggregation1.png|width=380px|alt=Aggregation]] ...         [[https://raw.github.com/wiki/pyamg/pyamg/Images/VisualizingAggregation2.png|width=380px|alt=Aggregation]]
+[[https://raw.github.com/wiki/pyamg/pyamg/Images/VisualizingAggregation1.png|width=360px|alt=Aggregation]] ...         [[https://raw.github.com/wiki/pyamg/pyamg/Images/VisualizingAggregation2.png|width=360px|alt=Aggregation]]
 
 #### Detecting Best Solver
 
@@ -256,6 +257,7 @@ The smoothed aggregation solver supports nonsymmetric (i.e., non-Hermitian) and 
     ```
 
 ***
+***
 
 ### Classical AMG
 
@@ -265,8 +267,11 @@ The smoothed aggregation solver supports nonsymmetric (i.e., non-Hermitian) and 
 
 The C/F splitting---i.e. the splitting of indices into strictly coarse nodes and strictly fine nodes---using Ruge-Stuben coarsening is illustrated in this example.  An example mesh and adjacency graph is loaded from square.mat, ruge_stuben_solver is initiated, and the first level of splittings is plotted.  Coarse nodes are highlighted red, while fine nodes are highlighted blue.  Printing the multilevel object in this case shows that the coarsening is typical: around 25% reduction in unknowns:
 
-    ```
+    ```python
     print mls
+    ```
+yields
+    ```
     multilevel_solver
     Number of Levels:     2
     Operator Complexity:  1.331
@@ -279,7 +284,7 @@ The C/F splitting---i.e. the splitting of indices into strictly coarse nodes and
 
 The demo also plots the coarse-fine splitting, with the red points C-points and the blue points F-points.
 
-[[https://raw.github.com/wiki/pyamg/pyamg/Images/CoarseFineSplitting.png|width=500px|alt=Aggregation]]
+[[https://raw.github.com/wiki/pyamg/pyamg/Images/CoarseFineSplitting.png|width=400px|alt=Aggregation]]
 
 #### Compatible Relaxation
 
@@ -297,8 +302,9 @@ The C/F splitting---i.e. the splitting of indices into strictly coarse nodes and
     2500
     ```
 
-[[https://raw.github.com/wiki/pyamg/pyamg/Images/CompatibleRelaxation.png|width=500px|alt=Aggregation]]
+[[https://raw.github.com/wiki/pyamg/pyamg/Images/CompatibleRelaxation.png|width=450px|alt=Aggregation]]
 
+***
 ***
 
 ### Rootnode AMG
@@ -318,6 +324,7 @@ An example mesh and adjacency graph is loaded from square.mat, and the rootnode_
     ```python
     print mls
     ```
+yields 
     ```
     multilevel_solver
     Number of Levels:     2
@@ -358,6 +365,7 @@ The output should be similar to
     Final relative residual is  8.38e-10
     ```
 
+***
 ***
 
 ### Finite Elements
@@ -466,8 +474,9 @@ We use the package FiPy in this example to construct a finite volume discretizat
     MG convergence factor: 0.195535
     ```
 
-[[https://raw.github.com/wiki/pyamg/pyamg/Images/FiPyFormulation.png|width=500px|alt=Aggregation]]
+[[https://raw.github.com/wiki/pyamg/pyamg/Images/FiPyFormulation.png|width=420px|alt=Aggregation]]
 
+***
 ***
 
 ### Preconditioning
@@ -478,16 +487,17 @@ We use the package FiPy in this example to construct a finite volume discretizat
 
 This example shows how to effectively use a constructed multilevel solvers to precondtion a Krylov method.  The first example considers the Poisson problem from the pyamg gallery and uses a constant near-nullspace vector for SA-AMG.  The second example is 2D linear elasticity also from the pyamg gallery and use the typical three ridgid body modes (rotation and translation in x and y) to coach SA-AMG.  Since both problems are symmetric and positive definite, CG acceleration is used.  The residual histories show a clear improvement in using the SA-AMG preconditioners in both cases.  
 
-[[https://raw.github.com/wiki/pyamg/pyamg/Images/Preconditioning1.png|width=500px|alt=Aggregation]]
-[[https://raw.github.com/wiki/pyamg/pyamg/Images/Preconditioning2.png|width=500px|alt=Aggregation]]
+[[https://raw.github.com/wiki/pyamg/pyamg/Images/Preconditioning1.png|width=380px|alt=Aggregation]]   [[https://raw.github.com/wiki/pyamg/pyamg/Images/Preconditioning2.png|width=380px|alt=Aggregation]]
 
 #### Eigenvalue Solvers
 
 [driver.py](https://github.com/pyamg/pyamg-examples/blob/master/Eigensolver/driver.py)
 
 We use in this example a Smoothed Aggregation AMG method to precondition the LOBPCG eigensolver to findthe lowest nine eigenmodes of a Poisson problem.  With preconditioning (M=M in the loppcg call), the computation of the eigensubspace is extremely fast.
+
 [[https://raw.github.com/wiki/pyamg/pyamg/Images/Eigensolver.png|width=500px|alt=Aggregation]]
 
+***
 ***
 
 ### Other Applications
@@ -498,4 +508,4 @@ We use in this example a Smoothed Aggregation AMG method to precondition the LOB
 
 In this example we computing a partition of a basic crack mesh (crack_mesh.mat) using the Fiedler vector (the second lowest eigenmode of the graph laplacian).  We construct a SA-AMG preconditioner to assist LOBPCG in finding the Fiedler vector.  Positive values of the Fiedler vector are plotted in red and negative values are plotted in blue, thus illustrating the natural splitting this mesh.
 
-[[https://raw.github.com/wiki/pyamg/pyamg/Images/Partition.png|width=500px|alt=Aggregation]]
+[[https://raw.github.com/wiki/pyamg/pyamg/Images/Partition.png|width=450px|alt=Aggregation]]
