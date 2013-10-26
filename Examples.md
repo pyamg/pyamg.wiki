@@ -51,9 +51,8 @@ This example is to illustrate the effect, in 1D, of smoothed aggregation on tent
 
 ### Visualizing Aggregation
 
-[http://code.google.com/p/pyamg/source/browse/branches/2.0.x/Examples/VisualizingAggregation/demo1.py demo1.py]
-
-[demo2.py](http://code.google.com/p/pyamg/source/browse/branches/2.0.x/Examples/VisualizingAggregation/demo1.py)
+[demo1.py](https://github.com/pyamg/pyamg-examples/blob/master/VisualizingAggregation/demo1.py)
+[demo2.py](https://github.com/pyamg/pyamg-examples/blob/master/VisualizingAggregation/demo2.py)
 
 In these two example we show how to use the pyamg.vis module to display aggregation in both two and three dimensions.  demo1.py considers the Poisson problem on an unstructured triangulation of the unit square (from the pyamg gallery).  In demo2.py, the same Poisson problem is considered on an unstructured tetrahedral mesh on the unit cube.  Two VTK compliant output files are generated in each case: output_mesh.vtu and output_aggs.vtu.  output_mesh.vtu provides information on the underlying mesh (straight from the unit square mesh), while output_aggs.vtu holds information on the aggregates generated from first level of Smoothed Aggregation.  The process of visulization in paraview is straightforward:
 - start paraview:
@@ -68,19 +67,22 @@ In these two example we show how to use the pyamg.vis module to display aggregat
 - under display in the object inspector: increase line width to see line aggregates (if present)
 - under display in the object inspector: increase point size to see point aggregates (if present)
 
-[[http://pyamg.googlecode.com/svn/wiki/ExamplesResults/VisualizingAggregation2.png](http://pyamg.googlecode.com/svn/wiki/ExamplesResults/VisualizingAggregation1.png])
+[[https://raw.github.com/wiki/pyamg/pyamg/Images/VisualizingAggregation2.png|width=500px|alt=Aggregation]]
+[[https://raw.github.com/wiki/pyamg/pyamg/Images/VisualizingAggregation1.png|width=500px|alt=Aggregation]]
 
 ### Detecting Best Solver
 
-[demo.py](http://code.google.com/p/pyamg/source/browse/branches/2.0.x/Examples/SolverDiagnostics/demo.py)
+[demo.py](https://github.com/pyamg/pyamg-examples/blob/master/SolverDiagnostics/demo.py)
 
 The range of parameter choices can often be overwhelming, especially to those new to AMG.  The solver diagnostics function makes finding good parameter choices easier.  A brute force search is applied, and depending on the matrix characteristics (e.g., symmetry and definiteness), 60-120 different solvers are constructed and then tested.  So, this is a script to be run overnight, or to be run on a small matrix.
 
 The function solver_diagnostics (solver_diagnostics.py) has many parameters, but setting those is mostly for experts.  As a typical user, all you need is a matrix, A, which can be nonsymmetric, indefinite, or symmetric-positive-definite.  The function detects symmetry and definiteness, but it is safest to specify those.
 
-The function output is two separate files and we briefly examine this output for the second example of rotated anisotropic diffusion from [demo.py](http://code.google.com/p/pyamg/source/browse/branches/2.0.x/Examples/SolverDiagnostics/demo.py). 
+The function output is two separate files and we briefly examine this output for the second example of rotated anisotropic diffusion from  
+[demo.py](https://github.com/pyamg/pyamg-examples/blob/master/SolverDiagnostics/demo.py).
 
-1. The first output file is <tt>rot_ani_diff_diagnostic.txt</tt>, which is a sorted table of solver statistics for all the solvers tried.  This file has detailed output for the performance of each solver, and what parameter choices were used for each solver.
+1. The first output file is rot_ani_diff_diagnostic.txt, which is a sorted table of solver statistics for all the solvers tried.  This file has detailed output for the performance of each solver, and what parameter choices were used for each solver.
+
     ****************************************************************
     *                Begin Solver Diagnostic Results               *
     *                                                              *
@@ -134,7 +136,9 @@ The function output is two separate files and we briefly examine this output for
         ...
         ...
         ...
+
 1. The second file defines a function, that when given a matrix, automatically generates and uses the best solver found.  For example,
+
     >>> from scipy import pi
     >>> from pyamg import gallery 
     >>> from pyamg.gallery import diffusion 
@@ -142,7 +146,9 @@ The function output is two separate files and we briefly examine this output for
     >>> stencil = diffusion.diffusion_stencil_2d(type='FE', epsilon=0.001, >>> theta=2*pi/16.0)
     >>> A = gallery.stencil_grid(stencil, (50,50), format='csr')
     >>> rot_ani_diff_diagnostic(A)
-  yields the output
+
+yields the output
+
     multilevel_solver
     Number of Levels:     2
     Operator Complexity:  1.523
@@ -158,13 +164,16 @@ The function output is two separate files and we briefly examine this output for
     Operator Complexity:        1.52
     Work per DOA:               3.15
     Relative residual norm:     6.12e-09
-  plus the convergence plot
 
-[## Complex Arithmetic
+plus the convergence plot
+[[https://raw.github.com/wiki/pyamg/pyamg/Images/solver_diagnostics-2.png|width=500px|alt=Aggregation]]
 
-[http://code.google.com/p/pyamg/source/browse/branches/2.0.x/Examples/Complex/demo.py demo.py](http://pyamg.googlecode.com/svn/wiki/ExamplesResults/solver_diagnostics.png])
+### Complex Arithmetic
+
+[demo.py](https://github.com/pyamg/pyamg-examples/blob/master/Complex/demo.py)
 
 The smoothed aggregation solver natively supports complex arithmetc, i.e., there is no conversion to an equivalent real system.  For example, the highlighted demo here generates a basic gauge Laplacian from quantum chromodynamics and solves the system for a random right-hand-side and random initial guess.  The resulting on-screen output is
+
     ---Convergence Summary---------------------------------------
     
                  Levels: 3
@@ -193,11 +202,12 @@ The smoothed aggregation solver natively supports complex arithmetc, i.e., there
       ...
       ...    
 
-## Nonsymmetric Example
+### Nonsymmetric Example
 
-[demo_recirc_flow.py](http://code.google.com/p/pyamg/source/browse/branches/2.0.x/Examples/Nonsymmetric/demo_recirc_flow.py)
+[demo_recirc_flow.py](https://github.com/pyamg/pyamg-examples/blob/master/Nonsymmetric/demo_recirc_flow.py)
 
 The smoothed aggregation solver supports nonsymmetric (i.e., non-Hermitian) and indefinite matrices, through some recent advances in multigrid research.  The demo highlighted here constructs a solver for a small nonsymmetric recirculating flow problem.  Below, is an excerpt from the on-screen output 
+
       ...
       ...
       ...
@@ -230,13 +240,14 @@ The smoothed aggregation solver supports nonsymmetric (i.e., non-Hermitian) and 
       ...
       ...
 
-----
 
-# Classical AMG
+***
 
-## Coarse Fine Splitting
+### Classical AMG
 
-[demo.py](http://code.google.com/p/pyamg/source/browse/branches/2.0.x/Examples/CoarseFineSplitting/demo.py)
+### Coarse Fine Splitting
+
+[demo.py](https://github.com/pyamg/pyamg-examples/blob/master/CoarseFineSplitting/demo.py)
 
 The C/F splitting---i.e. the splitting of indices into strictly coarse nodes and strictly fine nodes---using Ruge-Stuben coarsening is illustrated in this example.  An example mesh and adjacency graph is loaded from square.mat, ruge_stuben_solver is initiated, and the first level of splittings is plotted.  Coarse nodes are highlighted red, while fine nodes are highlighted blue.  Printing the multilevel object in this case shows that the coarsening is typical: around 25% reduction in unknowns:
 
@@ -250,9 +261,11 @@ The C/F splitting---i.e. the splitting of indices into strictly coarse nodes and
         0          191         1243 [75.15%]
         1           51          411 [24.85%]
 
-[## Compatible Relaxation
+[[https://raw.github.com/wiki/pyamg/pyamg/Images/CoarseFineSplitting.png|width=500px|alt=Aggregation]]
 
-[http://code.google.com/p/pyamg/source/browse/branches/2.0.x/Examples/CompatibleRelaxation/demo.py demo.py](http://pyamg.googlecode.com/svn/wiki/ExamplesResults/CoarseFineSplitting.png])
+### Compatible Relaxation
+
+[demo.py](https://github.com/pyamg/pyamg-examples/blob/master/CompatibleRelaxation/demo.py)
 
 The C/F splitting---i.e. the splitting of indices into strictly coarse nodes and strictly fine nodes---using Compatible Relaxation is illustrated in this example.  A 2d finite-difference matrix of the Poisson problem is used and the coarse and fine splitting is plotted using matplotlib and the vis module in pyamg.  Coarse nodes are highlighted red, while fine nodes are highlighted blue.  In this case, the coarsening is not aggressive.
 
@@ -264,21 +277,24 @@ The C/F splitting---i.e. the splitting of indices into strictly coarse nodes and
     >>> len(splitting)
     2500
 
-[----
+[[https://raw.github.com/wiki/pyamg/pyamg/Images/CompatibleRelaxation.png|width=500px|alt=Aggregation]]
 
-# Rootnode AMG
+***
+
+### Rootnode AMG
 
 The rootnode_solver is a mixture of both classical and aggregation-based approaches to AMG, with the intent to combine their strengths, while minimizing their respective drawbacks.  As a result, this solver is more robust for some problem types, especially anisotropic diffusion.
 
-In terms of use, the interface to pyamg.aggregation.rootnode_solver(...) is identical to pyamg.aggregation.smoothed_aggregation_solver(...), meaning that the above aggregation examples can be easily changed by simply replacing calls to "smoothed_aggregation_solver" with "rootnode_solver."  However, we do provide two basic rootnode examples here.
+In terms of use, the interface to pyamg.aggregation.rootnode_solver(...) is identical to pyamg.aggregation.smoothed_aggregation_solver(...), meaning that the above aggregation examples can be easily changed by simply replacing calls to "smoothed_aggregation_solver()" with "rootnode_solver()".  However, we do provide two basic rootnode examples here.
 
-## Visualization
+### Visualization
 
-[http://code.google.com/p/pyamg/source/browse/trunk/Examples/Rootnode/demo.py demo.py](http://pyamg.googlecode.com/svn/wiki/ExamplesResults/CompatibleRelaxation.png])
+[demo.py](https://github.com/pyamg/pyamg-examples/blob/master/Rootnode/demo.py)
 
-This example compares the rootnode coarsening to classical AMG's coarsening ([Coarse Fine Splitting Example](#Coarse_Fine_Splitting)) and to smoothed aggregation's coarsening ([Aggregation Example](#Aggregation)).  The rootnode approach mixes classical AMG and smoothed aggregation, and hence has an associated C/F splitting that splits the indices into strictly coarse (C) nodes and strictly fine (F) nodes, and also has an associated aggregation that disjointly splits the nodes into strongly connected neighborhoods.  Essentially, each aggregate has one "root" C-node associated with it, that is injected between the fine and coarse grids.
+This example compares the rootnode coarsening to classical AMG's coarsening [Coarse Fine Splitting Example](Coarse_Fine_Splitting) and to smoothed aggregation's coarsening ([Aggregation Example](#Aggregation)).  The rootnode approach mixes classical AMG and smoothed aggregation, and hence has an associated C/F splitting that splits the indices into strictly coarse (C) nodes and strictly fine (F) nodes, and also has an associated aggregation that disjointly splits the nodes into strongly connected neighborhoods.  Essentially, each aggregate has one "root" C-node associated with it, that is injected between the fine and coarse grids.
 
 An example mesh and adjacency graph is loaded from square.mat, and the rootnode_solver is initiated.  Then, the first-level C/F splitting and the first-level aggregation are plotted. Coarse nodes are highlighted red, while fine nodes are highlighted blue. We can also print the multilevel object,
+
     >>> print mls
     multilevel_solver
     Number of Levels:     2
@@ -289,15 +305,16 @@ An example mesh and adjacency graph is loaded from square.mat, and the rootnode_
         0          191         1243 [84.21%]
         1           25          233 [15.79%]
 
-When we examine the C/F splitting, we find it to contain far fewer coarse nodes than for classical AMG ([Coarse Fine Splitting Example](#Coarse_Fine_Splitting)).  In general, this fewer number of coarse nodes is compensated by having a somewhat denser interpolation operator than for classical AMG.
+When we examine the C/F splitting, we find it to contain far fewer coarse nodes than for classical AMG.  In general, this fewer number of coarse nodes is compensated by having a somewhat denser interpolation operator than for classical AMG.
 
-[Last, we examine the associated aggregation, finding each aggregate has one associated "root" C-node in red.
+Last, we examine the associated aggregation, finding each aggregate has one associated "root" C-node in red.
+[[https://raw.github.com/wiki/pyamg/pyamg/Images/rootnode_aggregation.png|width=500px|alt=Aggregation]]
+[[https://raw.github.com/wiki/pyamg/pyamg/Images/rootnode_CF.png|width=500px|alt=Aggregation]]
 
-[http://pyamg.googlecode.com/svn/wiki/ExamplesResults/rootnode_aggregation.png](http://pyamg.googlecode.com/svn/wiki/ExamplesResults/rootnode_CF.png])
-
-## Simple Example
+### Simple Example
 
 The interface to rootnode_solver is identical to that of smoothed_aggregation_solver, so we provide one simple example, noting that the above aggregation examples can be easily extended to the rootnode case.
+
     >>> from pyamg import rootnode_solver, util
     >>> from pyamg.gallery import poisson
     >>> from scipy.sparse.linalg import cg
@@ -308,20 +325,23 @@ The interface to rootnode_solver is identical to that of smoothed_aggregation_so
     >>> M = ml.aspreconditioner(cycle='V')
     >>> x,info = cg(A, b, tol=1e-8, maxiter=30, M=M)  
     >>> print "Final relative residual is  %1.2e"%( util.linalg.norm(b - A*x) / util.linalg.norm(b) )
+
 The output should be similar to
+
     Final relative residual is  8.38e-10
 
-----
 
-# Finite Elements
+***
 
-## Diffusion
+### Finite Elements
 
-[demo_anisotropic_convergence.py](http://code.google.com/p/pyamg/source/browse/branches/2.0.x/Examples/Diffusion/demo_anisotropic_convergence.py)
+### Diffusion
 
-[demo_anisotropic_scalability.py](http://code.google.com/p/pyamg/source/browse/branches/2.0.x/Examples/Diffusion/demo_anisotropic_scalability.py)
+[demo_anisotropic_convergence.py](https://github.com/pyamg/pyamg-examples/blob/master/Diffusion/demo_anisotropic_convergence.py)
 
-[demo_strength_measures.py](http://code.google.com/p/pyamg/source/browse/branches/2.0.x/Examples/Diffusion/demo_strength_measures.py)
+[demo_anisotropic_scalability.py](https://github.com/pyamg/pyamg-examples/blob/master/Diffusion/demo_anisotropic_scalability.py)
+
+[demo_strength_measures.py](https://github.com/pyamg/pyamg-examples/blob/master/Diffusion/demo_strength_measures.py)
 
 There are three examples in this directory that illustrate typical measures for multigrid convergence.  First, demo_anisotropic_convergence.py, considers a rotated, anisotropic diffusion problem from the pyamg gallery.  The multigrid hierarchy is printed
 
@@ -374,12 +394,12 @@ Third, demo_strength_measures.py, considers different strength measures in the S
       90000   |   806404  |  0.724  |  1.304  |  9.281   
       160000  |  1435204  |  0.746  |  1.306  |  10.262  
 
-[[http://pyamg.googlecode.com/svn/wiki/ExamplesResults/Diffusion2.png](http://pyamg.googlecode.com/svn/wiki/ExamplesResults/Diffusion1.png])
+[[https://raw.github.com/wiki/pyamg/pyamg/Images/Diffusion1.png|width=500px|alt=Aggregation]]
+[[https://raw.github.com/wiki/pyamg/pyamg/Images/Diffusion2.png|width=500px|alt=Aggregation]]
 
+### Linear Elasticity
 
-## Linear Elasticity
-
-[driver.py](http://code.google.com/p/pyamg/source/browse/branches/2.0.x/Examples/LinearElasticity/driver.py)
+[driver.py](https://github.com/pyamg/pyamg-examples/blob/master/Diffusion/LinearElasticity/driver.py)
 
 We consider the 2D linear elasticity problem from the pyamg gallery in this example.  Three near null space modes are fed to the smoothed_aggregation_solver (relating to rotation and two types of translation).  SA-AMG is ideal for this problem and the results are apparent.  Very low operator complexities and the convergence is quick:
 
@@ -393,50 +413,55 @@ We consider the 2D linear elasticity problem from the pyamg gallery in this exam
         2         1587        40401 [ 2.21%]
         3          192         4356 [ 0.24%]
 
-[## Dolfin Formulation
+[[https://raw.github.com/wiki/pyamg/pyamg/Images/LinearElasticity.png|width=500px|alt=Aggregation]]
 
-[http://code.google.com/p/pyamg/source/browse/branches/2.0.x/Examples/DolfinFormulation/demo.py demo.py](http://pyamg.googlecode.com/svn/wiki/ExamplesResults/LinearElasticity.png])
+### Dolfin Formulation
+
+[demo.py](https://github.com/pyamg/pyamg-examples/blob/master/DolfinFormulation/demo.py)
   
 This example considers a problem formed by the Fenics Dolfin finite element package and highlights the ease of using pyamg as a solver.  No memory copies are required to fetch the data from the Dolfin sparse matrix backend and subsequently to construct the corresponding scipy.sparse csr matrix.
 
-## FiPy Formulation
+### FiPy Formulation
 
-[demo.py](http://code.google.com/p/pyamg/source/browse/branches/2.0.x/Examples/FiPyFormulation/demo.py)
+[demo.py](https://github.com/pyamg/pyamg-examples/blob/master/FiPyFormulation/demo.py)
 
-[PyAMGSolver.py](http://code.google.com/p/pyamg/source/browse/branches/2.0.x/Examples/FiPyFormulation/PyAMGSolver.py)
+[PyAMGSolver.py](https://github.com/pyamg/pyamg-examples/blob/master/FiPyFormulation/PyAMGSolver.py)
 
 We use the package FiPy in this example to construct a finite volume discretization of the diffusion problem with Dirichlet and Neumann boundary conditions.  A FiPy (inherited) class is provided for the scipy.sparse matrix used in PyAMG.  This example highlights the seamless integration possible with this package.  For this problem we achieve very good results:
 
     MG iterations: 10
     MG convergence factor: 0.195535
 
-[----
+[[https://raw.github.com/wiki/pyamg/pyamg/Images/FiPyFormulation.png|width=500px|alt=Aggregation]]
 
-# Preconditioning
+***
 
-## Krylov Methods
+### Preconditioning
 
-[http://code.google.com/p/pyamg/source/browse/branches/2.0.x/Examples/Preconditioning/demo.py demo.py](http://pyamg.googlecode.com/svn/wiki/ExamplesResults/FiPyFormulation.png])
+### Krylov Methods
+
+[demo.py](https://github.com/pyamg/pyamg-examples/blob/master/Preconditioning/demo.py)
 
 This example shows how to effectively use a constructed multilevel solvers to precondtion a Krylov method.  The first example considers the Poisson problem from the pyamg gallery and uses a constant near-nullspace vector for SA-AMG.  The second example is 2D linear elasticity also from the pyamg gallery and use the typical three ridgid body modes (rotation and translation in x and y) to coach SA-AMG.  Since both problems are symmetric and positive definite, CG acceleration is used.  The residual histories show a clear improvement in using the SA-AMG preconditioners in both cases.  
 
-[[http://pyamg.googlecode.com/svn/wiki/ExamplesResults/Preconditioning2.png](http://pyamg.googlecode.com/svn/wiki/ExamplesResults/Preconditioning1.png])
+[[https://raw.github.com/wiki/pyamg/pyamg/Images/Preconditioning1.png|width=500px|alt=Aggregation]]
+[[https://raw.github.com/wiki/pyamg/pyamg/Images/Preconditioning2.png|width=500px|alt=Aggregation]]
 
+### Eigenvalue Solvers
 
-## Eigenvalue Solvers
-
-[driver.py](http://code.google.com/p/pyamg/source/browse/branches/2.0.x/Examples/Eigensolver/driver.py)
+[driver.py](https://github.com/pyamg/pyamg-examples/blob/master/Eigensolver/driver.py)
 
 We use in this example a Smoothed Aggregation AMG method to precondition the LOBPCG eigensolver to findthe lowest nine eigenmodes of a Poisson problem.  With preconditioning (M=M in the loppcg call), the computation of the eigensubspace is extremely fast.
+[[https://raw.github.com/wiki/pyamg/pyamg/Images/Eigensolver.png|width=500px|alt=Aggregation]]
 
-[----
+***
 
-# Other Applications
+### Other Applications
 
-## Graph Partitioning
+### Graph Partitioning
 
-[http://code.google.com/p/pyamg/source/browse/branches/2.0.x/Examples/Partition/demo.py demo.py](http://pyamg.googlecode.com/svn/wiki/ExamplesResults/Eigensolver.png])
+[demo.py](https://github.com/pyamg/pyamg-examples/blob/master/Partition/demo.py)
 
 In this example we computing a partition of a basic crack mesh (crack_mesh.mat) using the Fiedler vector (the second lowest eigenmode of the graph laplacian).  We construct a SA-AMG preconditioner to assist LOBPCG in finding the Fiedler vector.  Positive values of the Fiedler vector are plotted in red and negative values are plotted in blue, thus illustrating the natural splitting this mesh.
 
-[http://pyamg.googlecode.com/svn/wiki/ExamplesResults/Partition.png]
+[[https://raw.github.com/wiki/pyamg/pyamg/Images/Partition.png|width=500px|alt=Aggregation]]
