@@ -51,11 +51,12 @@ This example is to illustrate the effect, in 1D, of smoothed aggregation on tent
 
 ### Visualizing Aggregation
 
-[demo1.py](https://github.com/pyamg/pyamg-examples/blob/master/VisualizingAggregation/demo1.py)
+[demo1.py](https://github.com/pyamg/pyamg-examples/blob/master/VisualizingAggregation/demo1.py)  
 [demo2.py](https://github.com/pyamg/pyamg-examples/blob/master/VisualizingAggregation/demo2.py)
 
 In these two example we show how to use the pyamg.vis module to display aggregation in both two and three dimensions.  demo1.py considers the Poisson problem on an unstructured triangulation of the unit square (from the pyamg gallery).  In demo2.py, the same Poisson problem is considered on an unstructured tetrahedral mesh on the unit cube.  Two VTK compliant output files are generated in each case: output_mesh.vtu and output_aggs.vtu.  output_mesh.vtu provides information on the underlying mesh (straight from the unit square mesh), while output_aggs.vtu holds information on the aggregates generated from first level of Smoothed Aggregation.  The process of visulization in paraview is straightforward:
-- start paraview:
+
+Start [Paraview](http://www.paraview.org/paraview/resources/software.php):
 - open file: output_mesh.vtu
 - apply
 - under display in the object inspector: select wireframe representation
@@ -67,8 +68,7 @@ In these two example we show how to use the pyamg.vis module to display aggregat
 - under display in the object inspector: increase line width to see line aggregates (if present)
 - under display in the object inspector: increase point size to see point aggregates (if present)
 
-[[https://raw.github.com/wiki/pyamg/pyamg/Images/VisualizingAggregation2.png|width=500px|alt=Aggregation]]
-[[https://raw.github.com/wiki/pyamg/pyamg/Images/VisualizingAggregation1.png|width=500px|alt=Aggregation]]
+[[https://raw.github.com/wiki/pyamg/pyamg/Images/VisualizingAggregation1.png|width=380px|alt=Aggregation]] ...         [[https://raw.github.com/wiki/pyamg/pyamg/Images/VisualizingAggregation2.png|width=380px|alt=Aggregation]]
 
 ### Detecting Best Solver
 
@@ -83,6 +83,7 @@ The function output is two separate files and we briefly examine this output for
 
 1. The first output file is rot_ani_diff_diagnostic.txt, which is a sorted table of solver statistics for all the solvers tried.  This file has detailed output for the performance of each solver, and what parameter choices were used for each solver.
 
+    ```
     ****************************************************************
     *                Begin Solver Diagnostic Results               *
     *                                                              *
@@ -136,6 +137,7 @@ The function output is two separate files and we briefly examine this output for
         ...
         ...
         ...
+    ```
 
 1. The second file defines a function, that when given a matrix, automatically generates and uses the best solver found.  For example,
 
