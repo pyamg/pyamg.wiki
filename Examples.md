@@ -450,7 +450,7 @@ Third, [demo_strength_measures.py](https://github.com/pyamg/pyamg-examples/blob/
 
 #### Linear Elasticity
 
-[driver.py](https://github.com/pyamg/pyamg-examples/blob/master/Diffusion/LinearElasticity/driver.py)
+[driver.py](https://github.com/pyamg/pyamg-examples/blob/master/LinearElasticity/driver.py)
 
 We consider the 2D linear elasticity problem from the pyamg gallery in this example.  Three near null space modes are fed to the smoothed_aggregation_solver (relating to rotation and two types of translation).  SA-AMG is ideal for this problem and the results are apparent.  Very low operator complexities and the convergence is quick:
 
