@@ -448,9 +448,6 @@ Third, [demo_strength_measures.py](https://github.com/pyamg/pyamg-examples/blob/
       160000  |  1435204  |  0.746  |  1.306  |  10.262  
     ```
 
-[[https://raw.github.com/wiki/pyamg/pyamg/Images/Diffusion1.png|width=450px|alt=Aggregation]]
-[[https://raw.github.com/wiki/pyamg/pyamg/Images/Diffusion2.png|width=450px|alt=Aggregation]]
-
 #### Linear Elasticity
 
 [driver.py](https://github.com/pyamg/pyamg-examples/blob/master/Diffusion/LinearElasticity/driver.py)
