@@ -1,5 +1,4 @@
 ### What is PyAMG?
-(This page is in construction)
 
 How does PyAMG fit into the scientific computing world?
 AMG is a multilevel technique for solving large-scale linear systems with optimal or near-optimal efficiency.  Unlike geometric multigrid, AMG requires little or no geometric information about the underlying problem and develops a sequence of coarser grids directly from the input matrix.  This feature is especially important for problems discretized on unstructured meshes and irregular grids.
@@ -26,7 +25,7 @@ AMG is a multilevel technique for solving large-scale linear systems with optima
     - Illustrate the point with some function in PyAMG
 - Suggests hybrid strategy
 - Flexible and friendly language (Python) by default
-- [20%](80%]) Natively compiled language (C\C++\Fortran) for performance sensitive parts
+- 20% Natively compiled language (C\C++\Fortran) for performance sensitive parts
 - Python is good "glue"
 - Interfaces with C/C++/Fortran and many others
 - Freely available and widely deployed
@@ -50,32 +49,35 @@ AMG is a multilevel technique for solving large-scale linear systems with optima
 ### PyAMG Features
 
 PyAMG features implementations of:
+
 - Ruge-Stuben (RS) or Classical AMG
 - AMG based on Smoothed Aggregation (SA)
 - AMG based on Rootnode Aggregation
+
 and experimental support for:
+
 - Adaptive Smoothed Aggregation (αSA)
 - Compatible Relaxation (CR)
 
 ### PyAMG Objectives
 
 - ease of use
-- interface is accessible to non-experts
-- extensive documentation and references
+    - interface is accessible to non-experts
+    - extensive documentation and references
 - speed
-- solves problems with millions of unknowns efficiently
-- core multigrid algorithms are implemented in C++ and translated through SWIG
-- sparse matrix support provided by scipy.sparse
+    - solves problems with millions of unknowns efficiently
+    - core multigrid algorithms are implemented in C++ and translated through SWIG
+    - sparse matrix support provided by scipy.sparse
 - readability
-- source code is organized into intuitive components
+    - source code is organized into intuitive components
 - extensibility
-- core components can be reused to implement additional techniques
-- new features are easy integrated
+    - core components can be reused to implement additional techniques
+    - new features are easy integrated
 - experimentation
-- facilitates rapid prototyping and analysis of multigrid methods
+    - facilitates rapid prototyping and analysis of multigrid methods
 - portability
-- tested on several platforms
-- relies only on Python, NumPy, and SciPy
+    - tested on several platforms
+    - relies only on Python, NumPy, and SciPy
 
 ### Further Reading
 - See the [FAQ](Frequently-Asked-Questions)
