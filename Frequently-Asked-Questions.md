@@ -20,7 +20,7 @@
     - [Generate](https://github.com/pyamg/pyamg/wiki/Generating-Sphinx-Documentation) the Sphinx documentation in pyamg/Docs 
 - How do I count downloads for PyAMG?
     - Download counts for release assets is available through two commands.
-          
+
           curl -i https://api.github.com/repos/pyamg/pyamg/releases
 
       Describes all the release IDs for pyamg.  And then once you've chosen an ID (say 17520 for PyAMG 2.1),        
