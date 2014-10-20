@@ -19,22 +19,23 @@
     - Then look at the [[Examples]]
     - [Generate](https://github.com/pyamg/pyamg/wiki/Generating-Sphinx-Documentation) the Sphinx documentation in pyamg/Docs 
 - How do I count downloads for PyAMG?
-    - Download counts for release assets is available through two commands.
+    - PyPi download counts are available at https://crate.io/packages/pyamg/#description
+    - Github traffic page (only available to developers from the Graphs page) gives clone statistics.
+    - Download counts for release assets are available through two commands.
+      First, type
 
-          curl -i https://api.github.com/repos/pyamg/pyamg/releases
+           curl -i https://api.github.com/repos/pyamg/pyamg/releases
 
-      Describes all the release IDs for pyamg.  And then once you've chosen an ID (say 17520 for PyAMG 2.1),        
+      which describes all the release IDs for pyamg.  And then once you've chosen an ID 
+      (say 17520 for PyAMG 2.1), typing
 
           curl -i https://api.github.com/repos/pyamg/pyamg/releases/17520/assets
       
-      Tells you how many downloads have happened for that ID.  Note that you have to upload a specific file
+      tells you how many downloads have happened for that ID.  Note that you have to upload a specific file
       for the release to do this.  This will not count clones.  To upload release assets, see
       https://developer.github.com/v3/repos/releases/#upload-a-release-asset
-      Other useful websites here are,
-      http://developer.github.com/v3/repos/releases/#create-a-release, 
-      https://github.com/blog/1547-release-your-software, 
-      http://developer.github.com/v3/repos/releases/#list-assets-for-a-release, 
-          
 
-    - PyPi downloads are available at https://crate.io/packages/pyamg/#description
-    - Github traffic page (only available to developers) gives clone statistics.
+      Other useful websites here are,
+      - http://developer.github.com/v3/repos/releases/#create-a-release, 
+      - https://github.com/blog/1547-release-your-software, 
+      - http://developer.github.com/v3/repos/releases/#list-assets-for-a-release, 
