@@ -3,15 +3,15 @@ The source code for these **(and more)** examples is available in the
 [pyamg-examples](https://github.com/pyamg/pyamg-examples) repository.
 
 ### Table of Contents
-- **<a href="#Blackbox Solver">Blackbox Solver</a>**
-- **<a href="#Smoothed Aggregation AMG">Smoothed Aggregation AMG</a>**
+- **<a href="#Blackbox">Blackbox Solver</a>**
+- **<a href="#SA">Smoothed Aggregation AMG</a>**
 - **<a href="#Classical">Classical AMG</a>**
-- **<a href="#Rootnode AMG">Rootnode AMG</a>**
-- **<a href="#Finite Elements">Finite Elements</a>**
+- **<a href="#Rootnode">Rootnode AMG</a>**
+- **<a href="#FEM">Finite Elements</a>**
 - **<a href="#Preconditioning">Preconditioning</a>**
-- **<a href="#Other Applications">Other Applications</a>**
+- **<a href="#Others">Other Applications</a>**
 
-<a name="Blackbox Solver"></a> 
+<a name="Blackbox"></a> 
 ### Blackbox Solver
 
 [demo.py](https://github.com/pyamg/pyamg-examples/blob/master/Blackbox/demo.py)
@@ -45,7 +45,7 @@ Residual reduction ||r_k||/||r_0|| = 1.12e-07
 
 ***
 
-<a name="Smoothed Aggregation AMG"></a> 
+<a name="SA"></a> 
 ### Smoothed Aggregation AMG
 
 #### Aggregation
@@ -320,7 +320,7 @@ len(splitting)
 
 ***
 
-<a name="Rootnode AMG"></a> 
+<a name="Rootnode"></a> 
 ### Rootnode AMG
 
 The rootnode_solver is a mixture of both classical and aggregation-based approaches to AMG, with the intent to combine their strengths, while minimizing their respective drawbacks.  As a result, this solver is more robust for some problem types, especially anisotropic diffusion.
@@ -386,7 +386,7 @@ Final relative residual is  8.38e-10
 
 ***
 
-<a name="Finite Elements"></a> 
+<a name="FEM"></a> 
 ### Finite Elements
 
 #### Diffusion
@@ -540,7 +540,7 @@ We use in this example a Smoothed Aggregation AMG method to precondition the LOB
 
 ***
 
-<a name="Other Applications"></a> 
+<a name="Others"></a> 
 ### Other Applications
 
 #### Graph Partitioning
