@@ -5,7 +5,7 @@ The source code for these **(and more)** examples is available in the
 ### Table of Contents
 - **<a href="#Blackbox Solver">Blackbox Solver</a>**
 - **<a href="#Smoothed Aggregation AMG">Smoothed Aggregation AMG</a>**
-- **<a href="#Classical AMG">Classical AMG</a>**
+- **<a href="#Classical">Classical AMG</a>**
 - **<a href="#Rootnode AMG">Rootnode AMG</a>**
 - **<a href="#Finite Elements">Finite Elements</a>**
 - **<a href="#Preconditioning">Preconditioning</a>**
@@ -270,7 +270,7 @@ iter       Factor     A-Mean     G-Mean     Work
 
 ***
 
-<a name="Classical AMG"></a> 
+<a name="Classical"></a> 
 ### Classical AMG
 
 #### Coarse Fine Splitting
