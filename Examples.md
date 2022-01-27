@@ -16,7 +16,7 @@ The source code for these **(and more)** examples is available in the
 
 [demo.py](https://github.com/pyamg/pyamg-examples/blob/master/Blackbox/demo.py)
 
-This demo highlights using PyAMG's blackbox module, which is designed to solve an arbitrary system Ax.  The matrix A can be non-Hermitian, indefinite, Hermitian positive-definite, etc...  Generic and robust settings for smoothed_aggregation_solver(..) are used to invert A.  If blackbox.solve() fails to solve your system well, look at the Detecting_Best_Solver example below for guidance on automatically finding better parameter settings.
+This demo highlights using PyAMG's blackbox module, which is designed to solve an arbitrary system Ax.  The matrix A can be non-Hermitian, indefinite, Hermitian positive-definite, etc...  Generic and robust settings for `smoothed_aggregation_solver(..)` are used to invert A.  If `solve()` fails to solve your system well, look at the Detecting_Best_Solver example below for guidance on automatically finding better parameter settings.
 
 To use blackbox.solve(), all you need is a matrix and a right-hand-side.
 
