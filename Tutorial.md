@@ -71,8 +71,8 @@ Now, we can initialize a place-holder for the residual history, a right-hand-sid
 
 ```python
 residuals=[]
-b = np.random.rand(A.shape[0],1)
-x0 = np.random.rand(A.shape[0],1)
+b = numpy.random.rand(A.shape[0],1)
+x0 = numpy.random.rand(A.shape[0],1)
 ```
 
 Now, let's finally solve to a tolerance of 1e-10
@@ -133,8 +133,8 @@ B = numpy.ones((A.shape[0],1))
 ml = pyamg.smoothed_aggregation_solver(A,B,max_coarse=10)
 print(ml)
 residuals=[]
-b = np.random.rand(A.shape[0],1)
-x0 = np.random.rand(A.shape[0],1)
+b = numpy.random.rand(A.shape[0],1)
+x0 = numpy.random.rand(A.shape[0],1)
 x = ml.solve(b=b,x0=x0,tol=1e-10,residuals=residuals)
 (residuals[-1]/residuals[0])**(1.0/len(residuals))
 x = ml.solve(b=b,x0=x0,tol=1e-10,residuals=residuals,accel='cg')
