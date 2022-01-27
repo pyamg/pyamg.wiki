@@ -1,5 +1,5 @@
 This is a short PyAMG tutorial, and a good place to start familiarizing 
-yourself with the package. First import PyAMG (the others are used later):
+yourself with the package. First import PyAMG and supporting packages:
 
 ```python
 import scipy
