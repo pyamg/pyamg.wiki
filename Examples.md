@@ -21,13 +21,12 @@ This demo highlights using PyAMG's blackbox module, which is designed to solve a
 To use blackbox.solve(), all you need is a matrix and a right-hand-side.
 
 ```python
-from numpy import arange, array           
-from pyamg import solve               
-from pyamg.gallery import poisson 
+import numpy as np           
+import pyamg
 n = 100
-A = poisson((n,n),format='csr')         
-b = array(arange(A.shape[0]), dtype=float)
-x = solve(A,b,verb=True,tol=1e-8)
+A = pyamg.gallery.poisson((n, n),format='csr')
+b = np.array(np.arange(A.shape[0]), dtype=float)
+x = pyamg.solve(A,b,verb=True)
 ```
 
 produces the output
