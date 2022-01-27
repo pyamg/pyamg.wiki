@@ -32,7 +32,7 @@ Construct standard aggregation for A.  Aggregation is one phase of AMG based on 
 Agg = pyamg.aggregation.standard_aggregation(A)
 ```
 
-One can do a lot with this Agg (e.g. visualize, construct full solver).  Or we could build a multigrid hierarchy directly
+One can do a lot with this Agg (e.g. visualize, construct full solver, ...).  Or we could build a multigrid hierarchy directly with
 
 ```python
 B = numpy.ones((A.shape[0],1))
