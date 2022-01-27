@@ -108,7 +108,7 @@ which gives a geometric convergence factor of
 which gives (approximately)
 
 ```
-0.05
+0.07
 ```
 
 Plotting the residuals
