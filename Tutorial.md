@@ -5,7 +5,7 @@ yourself with the package. First import PyAMG (the others are used later):
 import scipy
 import numpy
 import pyamg
-import pylab
+import matplotlib.pyplot as plt
 ```
 
 Let's look at the 2D Q1 discretization of the Poisson problem.  Create a stencil and the matrix
@@ -114,10 +114,10 @@ which gives (approximately)
 Plotting the residuals
 
 ```python
-pylab.semilogy(residuals/residuals[0],'o-')
-pylab.xlabel('iterations')
-pylab.ylabel('normalized residual')
-pylab.show()
+plt.semilogy(residuals/residuals[0],'o-')
+plt.xlabel('iterations')
+plt.ylabel('normalized residual')
+plt.show()
 ```
 
 ### Summary
@@ -126,7 +126,7 @@ pylab.show()
 import scipy
 import numpy
 import pyamg
-import pylab
+import matplotlib.pyplot as plt
 stencil = [ [-1,-1,-1],[-1,8,-1],[-1,-1,-1] ]
 A = pyamg.gallery.stencil_grid(stencil, (1000,1000), dtype=float, format='csr')
 B = numpy.ones((A.shape[0],1))
@@ -139,10 +139,10 @@ x = ml.solve(b=b,x0=x0,tol=1e-10,residuals=residuals)
 (residuals[-1]/residuals[0])**(1.0/len(residuals))
 x = ml.solve(b=b,x0=x0,tol=1e-10,residuals=residuals,accel='cg')
 (residuals[-1]/residuals[0])**(1.0/len(residuals))
-pylab.semilogy(residuals/residuals[0],'o-')
-pylab.xlabel('iterations')
-pylab.ylabel('normalized residual')
-pylab.show()
+plt.semilogy(residuals/residuals[0],'o-')
+plt.xlabel('iterations')
+plt.ylabel('normalized residual')
+plt.show()
 ```
 
 ### Result
