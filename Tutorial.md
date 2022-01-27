@@ -44,7 +44,7 @@ This tells PyAMG to create an SA hierarchy using A, a near-null space vector B o
 Now print the details of the multilevel object:
 
 ```python
-print ml
+print(ml)
 ```
 
 which gives
@@ -131,7 +131,7 @@ stencil = [ [-1,-1,-1],[-1,8,-1],[-1,-1,-1] ]
 A = pyamg.gallery.stencil_grid(stencil, (1000,1000), dtype=float, format='csr')
 B = numpy.ones((A.shape[0],1))
 ml = pyamg.smoothed_aggregation_solver(A,B,max_coarse=10)
-print ml
+print(ml)
 residuals=[]
 b = scipy.rand(A.shape[0],1)
 x0 = scipy.rand(A.shape[0],1)
