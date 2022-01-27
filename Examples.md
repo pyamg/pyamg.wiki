@@ -18,7 +18,7 @@ The source code for these **(and more)** examples is available in the
 
 This demo highlights using PyAMG's blackbox module, which is designed to solve an arbitrary system Ax.  The matrix A can be non-Hermitian, indefinite, Hermitian positive-definite, etc...  Generic and robust settings for `smoothed_aggregation_solver(..)` are used to invert A.  If `solve()` fails to solve your system well, look at the Detecting_Best_Solver example below for guidance on automatically finding better parameter settings.
 
-To use blackbox.solve(), all you need is a matrix and a right-hand-side.
+To use `solve()`, all you need is a matrix and a right-hand-side.
 
 ```python
 import numpy as np           
@@ -52,7 +52,7 @@ Residual reduction ||r_k||_M/||r_0||_M = 7.43e-08
 
 [demo.py](https://github.com/pyamg/pyamg-examples/blob/master/Aggregation/demo.py)
 
-The first level aggregates in AMG based on smoothed aggregation are depicted in this example.  An example mesh and adjacency mesh is loaded from square.mat, the smoothed_aggregation_solver is called, and the first level aggregates are plotted with draw.py.  Notice from the result, that most groupings encompass entire groups of elements in the underlying mesh.  Still, there are a few aggregates that yields "strings" in the aggregation, often impacting performance.
+The first level aggregates in AMG based on smoothed aggregation are depicted in this example.  An example mesh and adjacency mesh is loaded from `square.mat`, the `smoothed_aggregation_solver` is called, and then the first level aggregates are plotted.  Notice from the result, that most groupings encompass entire groups of elements in the underlying mesh.  Still, there are a few aggregates that yields "strings" in the aggregation, often impacting performance.
 
 [[https://raw.github.com/wiki/pyamg/pyamg/Images/Aggregation-1.png|width=450px|alt=Aggregation]]
 
