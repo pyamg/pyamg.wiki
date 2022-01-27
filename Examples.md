@@ -29,7 +29,7 @@ b = np.array(np.arange(A.shape[0]), dtype=float)
 x = pyamg.solve(A,b,verb=True)
 ```
 
-produces the output
+produces the output (note residual norms can vary from machine to machine)
 
 ```
 Detected a hermitian matrix
@@ -39,7 +39,8 @@ Detected a hermitian matrix
   ...
   iteration 7
   iteration 8
-Residual reduction ||r_k||/||r_0|| = 1.12e-07
+Residuals ||r_k||_M, ||r_0||_M = 6.45e-01, 8.68e+06
+Residual reduction ||r_k||_M/||r_0||_M = 7.43e-08
 ```
 
 ***
