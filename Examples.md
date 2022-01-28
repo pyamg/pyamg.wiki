@@ -299,7 +299,7 @@ The demo also plots the coarse-fine splitting, with the red points C-points and 
 
 [demo.py](https://github.com/pyamg/pyamg-examples/blob/master/CompatibleRelaxation/demo.py)
 
-The C/F splitting---i.e. the splitting of indices into strictly coarse nodes and strictly fine nodes---using Compatible Relaxation is illustrated in this example.  A 2d finite-difference matrix of the Poisson problem is used and the coarse and fine splitting is plotted using matplotlib and the vis module in pyamg.  Coarse nodes are highlighted red, while fine nodes are highlighted blue.  In this case, the coarsening is not aggressive.
+The C/F splitting---i.e. the splitting of indices into strictly coarse nodes and strictly fine nodes---using Compatible Relaxation is illustrated in this example.  A 2d finite-difference matrix of the Poisson problem is used and the coarse and fine splitting is plotted using matplotlib.  Coarse nodes are highlighted orange, while fine nodes are highlighted blue.  In this case, the coarsening is not aggressive.  To see this, you can add this code to `demo.py`.
 
 ```python
 import numpy
