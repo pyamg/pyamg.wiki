@@ -69,7 +69,7 @@ This example is to illustrate the effect, in 1D, of smoothed aggregation on tent
 [demo1.py](https://github.com/pyamg/pyamg-examples/blob/master/VisualizingAggregation/demo1.py)  
 [demo2.py](https://github.com/pyamg/pyamg-examples/blob/master/VisualizingAggregation/demo2.py)
 
-In these two example we show how to use the pyamg.vis module to display aggregation in both two and three dimensions.  demo1.py considers the Poisson problem on an unstructured triangulation of the unit square (from the pyamg gallery).  In demo2.py, the same Poisson problem is considered on an unstructured tetrahedral mesh on the unit cube.  Two VTK compliant output files are generated in each case: output_mesh.vtu and output_aggs.vtu.  output_mesh.vtu provides information on the underlying mesh (straight from the unit square mesh), while output_aggs.vtu holds information on the aggregates generated from first level of Smoothed Aggregation.  The process of visulization in paraview is straightforward:
+In these two example we show how to use the `pyamg.vis` module to display aggregation in both two and three dimensions.  `demo1.py` considers the Poisson problem on an unstructured triangulation of the unit square (from the pyamg gallery).  In `demo2.py`, the same Poisson problem is considered on an unstructured tetrahedral mesh on the unit cube.  Two VTK compliant output files are generated in each case: output_mesh.vtu and output_aggs.vtu.  output_mesh.vtu provides information on the underlying mesh (straight from the unit square mesh), while output_aggs.vtu holds information on the aggregates generated from first level of Smoothed Aggregation.  The process of visulization in paraview is straightforward:
 
 Start [Paraview](http://www.paraview.org/paraview/resources/software.php):
 
@@ -92,13 +92,13 @@ Start [Paraview](http://www.paraview.org/paraview/resources/software.php):
 
 The range of parameter choices can often be overwhelming, especially to those new to AMG.  The solver diagnostics function makes finding good parameter choices easier.  A brute force search is applied, and depending on the matrix characteristics (e.g., symmetry and definiteness), 60-120 different solvers are constructed and then tested.  So, this is a script to be run overnight, or to be run on a small matrix.
 
-The function solver_diagnostics (solver_diagnostics.py) has many parameters, but setting those is mostly for experts.  As a typical user, all you need is a matrix, A, which can be nonsymmetric, indefinite, or symmetric-positive-definite.  The function detects symmetry and definiteness, but it is safest to specify those.
+The function solver_diagnostics (`solver_diagnostics.py`) has many parameters, but setting those is mostly for experts.  As a typical user, all you need is a matrix, A, which can be nonsymmetric, indefinite, or symmetric-positive-definite.  The function detects symmetry and definiteness, but it is safest to specify those.
 
 The function output is two separate files and we briefly examine this output for the second example of rotated anisotropic diffusion from  
 
 [demo.py](https://github.com/pyamg/pyamg-examples/blob/master/SolverDiagnostics/demo.py).
 
-The first output file is rot_ani_diff_diagnostic.txt, which is a sorted table of solver statistics for all the solvers tried.  This file has detailed output for the performance of each solver, and what parameter choices were used for each solver.
+The first output file is `rot_ani_diff_diagnostic.txt`, which is a sorted table of solver statistics for all the solvers tried.  This file has detailed output for the performance of each solver, and what parameter choices were used for each solver.
 
 ```
 ****************************************************************
