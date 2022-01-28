@@ -356,7 +356,7 @@ Coarse Solver:        'pinv2'
 ```
 
 
-#### Simple Example
+#### Simple Example (inline, no demo.py)
 
 The interface to `rootnode_solver()` is identical to that of smoothed_aggregation_solver, so we provide one simple example, noting that the above aggregation examples can be easily extended to the rootnode case.
 
@@ -376,7 +376,7 @@ The interface to `rootnode_solver()` is identical to that of smoothed_aggregatio
 The output should be similar to
     
 ```
-Final relative residual is  8.38e-10
+Final relative residual is  9.43e-9
 ```
 
 ***
