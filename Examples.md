@@ -197,6 +197,7 @@ plus the convergence plot
 The smoothed aggregation solver natively supports complex arithmetc, i.e., there is no conversion to an equivalent real system.  For example, the highlighted demo here generates a basic gauge Laplacian from quantum chromodynamics and solves the system for a random right-hand-side and random initial guess.  The resulting on-screen output is
     
 ```
+$ python3 demo.py
 Test convergence for a simple 100x100 Grid, Gauge Laplacian
 
  Input Choice:
