@@ -279,7 +279,7 @@ residual at iteration 15: 4.32e-07
 
 [demo.py](https://github.com/pyamg/pyamg-examples/blob/master/CoarseFineSplitting/demo.py)
 
-The C/F splitting---i.e. the splitting of indices into strictly coarse nodes and strictly fine nodes---using Ruge-Stuben coarsening is illustrated in this example.  An example mesh and adjacency graph is loaded from `square.mat`, `ruge_stuben_solver()` is initiated, and the first level of splittings is plotted.  Coarse nodes are highlighted red, while fine nodes are highlighted blue.  Printing the multilevel object in this case shows that the coarsening is typical: around 25% reduction in unknowns:
+The C/F splitting---i.e. the splitting of indices into strictly coarse nodes and strictly fine nodes---using Ruge-Stuben coarsening is illustrated in this example.  An example mesh and adjacency graph is loaded from `square.mat`, `ruge_stuben_solver()` is initiated, and the first level of splittings is plotted.  Coarse nodes are highlighted orange, while fine nodes are highlighted blue.  Printing the multilevel object in this case shows that the coarsening is typical: around 25% reduction in unknowns:
 ```
 MultilevelSolver
 Number of Levels:     2
@@ -291,7 +291,7 @@ Coarse Solver:        'pinv'
      1          51          407 [24.67%]
 ```
 
-The demo also plots the coarse-fine splitting, with the red points C-points and the blue points F-points.
+The demo also plots the coarse-fine splitting, with the orange points C-points and the blue points F-points.
 
 [[https://raw.github.com/wiki/pyamg/pyamg/Images/CoarseFineSplitting.png|width=400px|alt=Aggregation]]
 
