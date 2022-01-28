@@ -386,74 +386,54 @@ Final relative residual is  9.43e-9
 
 #### Diffusion
 
-[demo_anisotropic_convergence.py](https://github.com/pyamg/pyamg-examples/blob/master/Diffusion/demo_anisotropic_convergence.py)  
-
-[demo_anisotropic_scalability.py](https://github.com/pyamg/pyamg-examples/blob/master/Diffusion/demo_anisotropic_scalability.py)   
-
 [demo_strength_measures.py](https://github.com/pyamg/pyamg-examples/blob/master/Diffusion/demo_strength_measures.py)
 
-There are three examples in this directory that illustrate typical measures for multigrid convergence.  First, [demo_anisotropic_convergence.py](https://github.com/pyamg/pyamg-examples/blob/master/Diffusion/demo_anisotropic_convergence.py), considers a rotated, anisotropic diffusion problem from the pyamg gallery.  The multigrid hierarchy is printed
+This demo considers different strength measures in the SA-AMG setup phase for finite element (Q1) discretizations of anisotropic diffusion.  In particular, the Classic Strength Measure is compared to the Evolution Measure.  For this example we see that total work is reduced by using the Evolution Measure and that a scalable convergence rate is observed:
 
 ```
-             Levels: 7
-   Cycle Complexity:  4.447
-Operator Complexity:  2.224
-    Grid Complexity:  1.707
-avg geo conv factor:  0.442
-               work: 12.535
+$ python3 demo_strength_measures.py 
+Running Grid = (100 x 100)
+Running Grid = (200 x 200)
+Running Grid = (300 x 300)
+Running Grid = (400 x 400)
 
-level   unknowns     nnz
-   0    10000        88804      [44.97%]
-   1    5000         73014      [36.97%]
-   2    1249         17929      [ 9.08%]
-   3    624          14692      [ 7.44%]
-   4    148          2520       [ 1.28%]
-   5    38           468        [ 0.24%]
-   6    9            45         [ 0.02%]
-```
+AMG Scalability Study for Ax = 0, x_init = rand
 
-and shows high cycle complexities and high work-per-digit-accuracy for this problem (due to the rotated anisotropy).  The residual history that is plotted, indicates that convergence is eventually stable, with an average geometric convergence factor around 0.45.  The instantaneous and running average convergence factors are also printed in order to show that not all measures reflect performance.
+Emphasis on Robustness of Evolution Strength 
+Measure and Root-Node Solver
 
-Second, [demo_anisotropic_scalability.py](https://github.com/pyamg/pyamg-examples/blob/master/Diffusion/demo_anisotropic_scalability.py), considers again a rotated anisotropic diffusion problem from the pyamg gallery, but focus of this test is on scalability as the problem size increases.  The problem increases from 100^2 to 600^2 on a regular grid.  The results display the computed convergence factor and computed total work-per-digit-accuracy (and several other metrics):
-
-```
-    n     |    nnz    |   rho   |   OpCx  |   Work  
-----------------------------------------------------
-  10000   |   88804   |  0.370  |  2.224  |  5.157  
-  40000   |   357604  |  0.342  |  2.245  |  4.820  
-  90000   |   806404  |  0.343  |  2.263  |  4.871  
-  160000  |  1435204  |  0.331  |  2.265  |  4.716  
-  250000  |  2244004  |  0.327  |  2.267  |  4.668  
-  360000  |  3232804  |  0.332  |  2.270  |  4.744
-```
-
-We see that scalability is acheived in this situation.  Tuning the parameters of the rotation and anisotropy impact scalability.
-
-Third, [demo_strength_measures.py](https://github.com/pyamg/pyamg-examples/blob/master/Diffusion/demo_strength_measures.py), considers different strength measures in the SA-AMG setup phase.  In particular, the Classic Strength Measure is compared to the Evolution Measure.  For this example we see that total work is reduced by using the later measure as the basis for forming aggregates:
-
-```
-       Classic Strength Measure DropTol = 0.00       
-    n     |    nnz    |   rho   |   OpCx  |   Work   
------------------------------------------------------
-  10000   |   88804   |  0.752  |  1.127  |  9.125   
-  40000   |   357604  |  0.833  |  1.125  |  14.188  
-  90000   |   806404  |  0.836  |  1.125  |  14.462  
-  160000  |  1435204  |  0.842  |  1.125  |  15.043  
-
-         ODE Strength Measure DropTol = 4.00         
-    n     |    nnz    |   rho   |   OpCx  |   Work   
------------------------------------------------------
-  10000   |   88804   |  0.599  |  1.300  |  5.847   
-  40000   |   357604  |  0.691  |  1.302  |  8.098   
-  90000   |   806404  |  0.724  |  1.304  |  9.281   
-  160000  |  1435204  |  0.746  |  1.306  |  10.262  
+Rotated Anisotropic Diffusion in 2D
+Anisotropic Coefficient = 1.000e-03
+Rotation Angle = 0.393
+    n     |    nnz    |    rho    |   OpCx    |   Work   
+--------------------------------------------------------
+ Classic strength 
+--------------------------------------------------------
+  10000   |   88804   |   0.86    |    1.6    |    24    
+  40000   |  357604   |   0.87    |    1.6    |    25    
+  90000   |  806404   |   0.87    |    1.6    |    27    
+ 160000   |  1435204  |   0.87    |    1.6    |    27    
+--------------------------------------------------------
+ Evolution strength 
+--------------------------------------------------------
+  10000   |   88804   |   0.56    |    1.8    |     7    
+  40000   |  357604   |   0.67    |    1.8    |    10    
+  90000   |  806404   |   0.69    |    1.8    |    11    
+ 160000   |  1435204  |   0.72    |    1.8    |    13    
+--------------------------------------------------------
+ Evolution strength with Rootnode 
+--------------------------------------------------------
+  10000   |   88804   |   0.46    |    1.8    |    5.4   
+  40000   |  357604   |   0.49    |    1.9    |     6    
+  90000   |  806404   |    0.5    |    1.9    |    6.3   
+ 160000   |  1435204  |    0.5    |    1.9    |    6.5   
 ```
 
 #### Linear Elasticity
 
 [driver.py](https://github.com/pyamg/pyamg-examples/blob/master/LinearElasticity/driver.py)
 
-We consider the 2D linear elasticity problem from the pyamg gallery in this example.  Three near null space modes are fed to the smoothed_aggregation_solver (relating to rotation and two types of translation).  SA-AMG is ideal for this problem and the results are apparent.  Very low operator complexities and the convergence is quick, whether you choose the rootnode or smoothed aggregation solver.  If you choose smoothed aggregation, you get
+We consider the 2D linear elasticity problem from the pyamg gallery in this example (corresponding to simple finite element discretization on regular grid).  Three near null space modes are fed to the smoothed_aggregation_solver (relating to rotation and two types of translation).  SA-AMG is ideal for this problem and the results are apparent.  Very low operator complexities and the convergence is quick, whether you choose the rootnode or smoothed aggregation solver.  If you choose smoothed aggregation, you get
 
 ```
 ---Convergence Summary---------------------------------------
