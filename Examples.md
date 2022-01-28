@@ -159,7 +159,7 @@ Solver Descriptor 2
 The second file defines a function, that when given a matrix, automatically generates and uses the best solver found.  For example,
 
 ```python
-from scipy import pi
+from numpy import pi
 from pyamg import gallery 
 from pyamg.gallery import diffusion 
 from rot_ani_diff_diagnostic import rot_ani_diff_diagnostic
