@@ -94,9 +94,7 @@ The range of parameter choices can often be overwhelming, especially to those ne
 
 The function solver_diagnostics (`solver_diagnostics.py`) has many parameters, but setting those is mostly for experts.  As a typical user, all you need is a matrix, A, which can be nonsymmetric, indefinite, or symmetric-positive-definite.  The function detects symmetry and definiteness, but it is safest to specify those.
 
-The function output is two separate files and we briefly examine this output for the second example of rotated anisotropic diffusion from  
-
-[demo.py](https://github.com/pyamg/pyamg-examples/blob/master/SolverDiagnostics/demo.py).
+The function output is two separate files and we briefly examine this output for the second example of rotated anisotropic diffusion when running the above `demo.py`. 
 
 The first output file is `rot_ani_diff_diagnostic.txt`, which is a sorted table of solver statistics for all the solvers tried.  This file has detailed output for the performance of each solver, and what parameter choices were used for each solver.
 
