@@ -433,43 +433,37 @@ Rotation Angle = 0.393
 
 [driver.py](https://github.com/pyamg/pyamg-examples/blob/master/LinearElasticity/driver.py)
 
-We consider the 2D linear elasticity problem from the pyamg gallery in this example (corresponding to simple finite element discretization on regular grid).  Three near null space modes are fed to the smoothed_aggregation_solver (relating to rotation and two types of translation).  SA-AMG is ideal for this problem and the results are apparent.  Very low operator complexities and the convergence is quick, whether you choose the rootnode or smoothed aggregation solver.  If you choose smoothed aggregation, you get
+We consider the 2D linear elasticity problem from the pyamg gallery in this example (corresponding to a simple finite element discretization on a regular grid).  Three near null space modes are fed to the `smoothed_aggregation_solver()` (relating to rotation and two types of translation).  SA-AMG is ideal for this problem and the results are apparent.  Very low operator complexities and the convergence is quick, whether you choose the rootnode or smoothed aggregation solver.  If you choose root node (which is a bit faster here), you get
 
 ```
----Convergence Summary---------------------------------------
+$ python3 driver.py 
+Test convergence for a 200x200 Grid, Linearized Elasticity Problem
 
-             Levels: 4
-   Cycle Complexity:  2.558
-Operator Complexity:  1.280
-    Grid Complexity:  1.191
-avg geo conv factor:  0.343
-               work:  5.503
+ Input Choice:
+1:  Run smoothed_aggregation_solver
+2:  Run rootnode_solver
+2
+MultilevelSolver
+Number of Levels:     5
+Operator Complexity:  1.125
+Grid Complexity:      1.127
+Coarse Solver:        'pinv'
+  level   unknowns     nonzeros
+     0       80000      1430416 [88.91%]
+     1        8978       158404 [9.85%]
+     2        1058        17956 [1.12%]
+     3         128         1936 [0.12%]
+     4          18          196 [0.01%]
 
-level   unknowns     nnz
-   0    80000        1430416    [78.10%]
-   1    13467        356409     [19.46%]
-   2    1587         40401      [ 2.21%]
-   3    192          4356       [ 0.24%]
+Number of iterations:  19d
 
----Convergence Summary (verbose)-----------------------------
-            Factors:
-iter       Factor     A-Mean     G-Mean     Work      
-0         
-1          0.902      0.902      0.950      113.849   
-2          0.307      0.604      0.652      13.752    
-3          0.304      0.504      0.539      9.521     
-4          0.303      0.454      0.480      8.024     
+residual at iteration  0: 1.63e+02
+residual at iteration  1: 1.13e+02
+residual at iteration  2: 8.17e+00
 ...
-...
-19         0.315      0.340      0.346      5.545     
-20         0.316      0.339      0.344      5.523     
-21         0.317      0.338      0.343      5.503     
+residual at iteration 17: 2.00e-08
+residual at iteration 18: 5.89e-09
 ```
-
-with a convergence plot of
-
-[[https://raw.github.com/wiki/pyamg/pyamg/Images/LinearElasticity.png|width=480px|alt=Aggregation]]
-
 
 #### Dolfin Formulation
 
