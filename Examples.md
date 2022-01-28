@@ -495,7 +495,7 @@ MG convergence factor: 0.195535
 
 [demo.py](https://github.com/pyamg/pyamg-examples/blob/master/Preconditioning/demo.py)
 
-This example shows how to effectively use a constructed multilevel solvers to precondtion a Krylov method.  The first example considers the Poisson problem from the pyamg gallery and uses a constant near-nullspace vector for SA-AMG.  The second example is 2D linear elasticity also from the pyamg gallery and use the typical three ridgid body modes (rotation and translation in x and y) to coach SA-AMG.  Since both problems are symmetric and positive definite, CG acceleration is used.  The residual histories show a clear improvement in using the SA-AMG preconditioners in both cases.  
+This example shows how to effectively use a constructed multilevel solvers to precondtion a Krylov method.  The first example considers the Poisson problem from the pyamg gallery and uses a constant near-nullspace vector for SA-AMG.  The second example is 2D linear elasticity also from the pyamg gallery and uses the typical three ridgid body modes (rotation and translation in x and y) to coach SA-AMG.  Since both problems are symmetric and positive definite, CG acceleration is used.  The residual histories show a clear improvement in using the SA-AMG preconditioners in both cases.  
 
 [[https://raw.github.com/wiki/pyamg/pyamg/Images/Preconditioning1.png|width=380px|alt=Aggregation]]   [[https://raw.github.com/wiki/pyamg/pyamg/Images/Preconditioning2.png|width=380px|alt=Aggregation]]
 
