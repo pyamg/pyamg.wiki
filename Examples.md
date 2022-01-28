@@ -197,33 +197,32 @@ plus the convergence plot
 The smoothed aggregation solver natively supports complex arithmetc, i.e., there is no conversion to an equivalent real system.  For example, the highlighted demo here generates a basic gauge Laplacian from quantum chromodynamics and solves the system for a random right-hand-side and random initial guess.  The resulting on-screen output is
     
 ```
----Convergence Summary---------------------------------------
+Test convergence for a simple 100x100 Grid, Gauge Laplacian
 
-             Levels: 3
-   Cycle Complexity:  2.644
-Operator Complexity:  1.341
-    Grid Complexity:  1.183
-avg geo conv factor:  0.316
-               work:  5.290
+ Input Choice:
+1:  Run smoothed_aggregation_solver
+2:  Run rootnode_solver
+1 
+residual at iteration  0: 2.00e+02
+residual at iteration  1: 1.21e+02
+...
+residual at iteration 18: 3.81e-06
+residual at iteration 19: 1.65e-06
+residual at iteration 20: 7.13e-07
 
-level   unknowns     nnz
-   0    10000        50000      [74.57%]
-   1    1658         15132      [22.57%]
-   2    170          1920       [ 2.86%]
+MultilevelSolver
+Number of Levels:     5
+Operator Complexity:  1.344
+Grid Complexity:      1.184
+Coarse Solver:        'pinv'
+  level   unknowns     nonzeros
+     0       10000        50000 [74.43%]
+     1        1658        15132 [22.53%]
+     2         170         1906 [2.84%]
+     3          12          138 [0.21%]
+     4           1            1 [0.00%]
 
----Convergence Summary (verbose)-----------------------------
-            Factors:
-iter       Factor     A-Mean     G-Mean     Work      
-0         
-1          0.600      0.600      0.775      23.829    
-2          0.185      0.392      0.480      8.301     
-3          0.202      0.329      0.387      6.411     
-4          0.240      0.307      0.352      5.825     
-5          0.267      0.299      0.336      5.579     
-6          0.283      0.296      0.328      5.457 
-  ...
-  ...
-  ...    
+
 ```
 
 #### Nonsymmetric Example
