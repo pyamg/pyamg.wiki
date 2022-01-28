@@ -356,9 +356,9 @@ Coarse Solver:        'pinv2'
 ```
 
 
-#### Simple Example (inline, no demo.py)
+#### Simple Example 
 
-The interface to `rootnode_solver()` is identical to that of smoothed_aggregation_solver, so we provide one simple example, noting that the above aggregation examples can be easily extended to the rootnode case.
+The interface to `rootnode_solver()` is identical to that of smoothed_aggregation_solver, so we provide one simple example, noting that the above aggregation examples can be easily extended to the rootnode case.  This example is inline (i.e., no `demo.py`).
 
 ```python
   from pyamg import rootnode_solver, util
