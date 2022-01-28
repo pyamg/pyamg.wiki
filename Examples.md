@@ -388,7 +388,7 @@ Final relative residual is  9.43e-9
 
 [demo_strength_measures.py](https://github.com/pyamg/pyamg-examples/blob/master/Diffusion/demo_strength_measures.py)
 
-This demo considers different strength measures in the SA-AMG setup phase for finite element (Q1) discretizations of anisotropic diffusion.  In particular, the Classic Strength Measure is compared to the Evolution Measure.  For this example we see that total work is reduced by using the Evolution Measure and that a scalable convergence rate is observed:
+This demo considers different strength measures in the SA-AMG setup phase for finite element (Q1) discretizations of anisotropic diffusion.  In particular, the Classic Strength Measure is compared to the Evolution Measure.  For this example, we see that total work is reduced by using the Evolution Measure and that a scalable convergence rate is observed with Root Note:
 
 ```
 $ python3 demo_strength_measures.py 
