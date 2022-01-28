@@ -320,7 +320,7 @@ len(splitting)
 
 The rootnode_solver is a mixture of both classical and aggregation-based approaches to AMG, with the intent to combine their strengths, while minimizing their respective drawbacks.  As a result, this solver is more robust for some problem types, especially anisotropic diffusion.
 
-In terms of use, the interface to pyamg.aggregation.rootnode_solver(...) is identical to pyamg.aggregation.smoothed_aggregation_solver(...), meaning that the above aggregation examples can be easily changed by simply replacing calls to "smoothed_aggregation_solver()" with "rootnode_solver()".  However, we do provide two basic rootnode examples here.
+In terms of use, the interface to `pyamg.aggregation.rootnode_solver(...)` is identical to `pyamg.aggregation.smoothed_aggregation_solver(...)`, meaning that the above aggregation examples can be easily changed by simply replacing calls to `smoothed_aggregation_solver()` with `rootnode_solver()`.  However, we do provide two basic rootnode examples here.
 
 #### Visualization
 
@@ -328,7 +328,7 @@ In terms of use, the interface to pyamg.aggregation.rootnode_solver(...) is iden
 
 This example compares the rootnode coarsening to classical AMG's coarsening (see the Coarse Fine Splitting Example) and to smoothed aggregation's coarsening ( see the Aggregation Example).  The rootnode approach mixes classical AMG and smoothed aggregation, and hence has an associated C/F splitting that splits the indices into strictly coarse (C) nodes and strictly fine (F) nodes, and also has an associated aggregation that disjointly splits the nodes into strongly connected neighborhoods.  Essentially, each aggregate has one "root" C-node associated with it, that is injected between the fine and coarse grids.
 
-An example mesh and adjacency graph is loaded from square.mat, and the rootnode_solver is initiated.  Then, the first-level C/F splitting and the first-level aggregation are plotted. Coarse nodes are highlighted red, while fine nodes are highlighted blue. 
+An example mesh and adjacency graph is loaded from `square.mat`, and the `rootnode_solver()` is initiated.  Then, the first-level C/F splitting and the first-level aggregation are plotted. Coarse nodes are highlighted red, while fine nodes are highlighted blue. 
 
 [[https://raw.github.com/wiki/pyamg/pyamg/Images/rootnode_aggregation.png|width=380px|alt=Aggregation]]
 
@@ -336,10 +336,10 @@ An example mesh and adjacency graph is loaded from square.mat, and the rootnode_
 
 In general (as well as in this example), the C/F splitting for rootnode contains far fewer coarse nodes than for classical AMG.  In general, this fewer number of coarse nodes is compensated by having a somewhat denser interpolation operator than for classical AMG.
 
-We can also print the multilevel object,
+We can also print the multilevel object inside `demo.py`
 
 ```python
-print mls
+print(mls)
 ```
 
 yields 
@@ -358,7 +358,7 @@ Coarse Solver:        'pinv2'
 
 #### Simple Example
 
-The interface to rootnode_solver is identical to that of smoothed_aggregation_solver, so we provide one simple example, noting that the above aggregation examples can be easily extended to the rootnode case.
+The interface to `rootnode_solver()` is identical to that of smoothed_aggregation_solver, so we provide one simple example, noting that the above aggregation examples can be easily extended to the rootnode case.
 
 ```python
   from pyamg import rootnode_solver, util
@@ -370,7 +370,7 @@ The interface to rootnode_solver is identical to that of smoothed_aggregation_so
   ml = rootnode_solver(A, smooth=('energy', {'degree':2}), strength='evolution' )
   M = ml.aspreconditioner(cycle='V')
   x,info = cg(A, b, tol=1e-8, maxiter=30, M=M)  
-  print "Final relative residual is  %1.2e"%( util.linalg.norm(b - A*x) / util.linalg.norm(b) )
+  print("Final relative residual is  %1.2e"%( util.linalg.norm(b - A*x) / util.linalg.norm(b) ))
 ```
 
 The output should be similar to
