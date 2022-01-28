@@ -233,37 +233,41 @@ Coarse Solver:        'pinv'
 The smoothed aggregation solver supports nonsymmetric (i.e., non-Hermitian) and indefinite matrices, through some recent advances in multigrid research.  The demo highlighted here constructs a solver for a small nonsymmetric recirculating flow problem.  Below, is an excerpt from the on-screen output 
 
 ```
-  ...
-  ...
-  ...
+$ python3 demo_recirc_flow.py 
+Test convergence of a small recirculating flow problem that generates a nonsymmetric matrix 
+
+ Input Choice:
+1:  Run smoothed_aggregation_solver
+2:  Run rootnode_solver
+1
+
+Observe that standard multigrid parameters for Hermitian systems
+yield a nonconvergent stand-alone solver.
+
+residual at iteration  0: 8.64e-01
+residual at iteration  1: 6.92e-01
+residual at iteration  2: 2.02e+01
+...
+residual at iteration 14: 7.76e+18
+residual at iteration 15: 2.27e+20
+*************************************************************
+Now using nonsymmetric parameters for multigrid , we obtain a
+convergent stand-alone solver. 
+
+residual at iteration  0: 8.64e-01
+residual at iteration  1: 1.14e-01
+residual at iteration  2: 3.53e-02
+...
+residual at iteration 14: 1.04e-04
+residual at iteration 15: 7.55e-05
+*************************************************************
 Now, we use the nonsymmetric solver to accelerate GMRES. 
 
----Convergence Summary---------------------------------------
-
-             Levels: 3
-   Cycle Complexity:  2.820
-Operator Complexity:  1.466
-    Grid Complexity:  1.422
-avg geo conv factor:  0.315
-               work:  5.629
-
-level   unknowns     nnz
-   0    225          1849       [68.23%]
-   1    74           656        [24.21%]
-   2    21           205        [ 7.56%]
-
----Convergence Summary (verbose)-----------------------------
-iter       Factor     A-Mean     G-Mean     Work      
-0         
-1          0.168      0.168      0.410      7.274     
-2          0.367      0.267      0.395      6.987     
-3          0.218      0.251      0.340      6.023     
-4          0.425      0.294      0.356      6.281     
-5          0.544      0.344      0.382      6.743     
-6          0.310      0.339      0.371      6.542     
-  ...
-  ...
-  ...
+residual at iteration  0: 5.54e+00
+residual at iteration  1: 1.47e+00
+...
+residual at iteration 14: 1.48e-06
+residual at iteration 15: 4.32e-07
 ```
 
 ***
