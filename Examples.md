@@ -503,7 +503,7 @@ This example shows how to effectively use a constructed multilevel solvers to pr
 
 [driver.py](https://github.com/pyamg/pyamg-examples/blob/master/Eigensolver/driver.py)
 
-We use in this example a Smoothed Aggregation AMG method to precondition the LOBPCG eigensolver to findthe lowest nine eigenmodes of a Poisson problem.  With preconditioning (M=M in the loppcg call), the computation of the eigensubspace is extremely fast.
+We use in this example a Smoothed Aggregation AMG method to precondition the LOBPCG eigensolver to find the lowest nine eigenmodes of a Poisson problem.  With preconditioning (M=M in the loppcg call), the computation of the eigensubspace is extremely fast.
 
 [[https://raw.github.com/wiki/pyamg/pyamg/Images/Eigensolver.png|width=500px|alt=Aggregation]]
 
