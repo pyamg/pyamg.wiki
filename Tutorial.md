@@ -84,13 +84,13 @@ x = ml.solve(b=b,x0=x0,tol=1e-10,residuals=residuals)
 How well did we do?  Let's look at the geometric convergence factor:
 
 ```python
-(residuals[-1]/residuals[0])**(1.0/len(residuals))
+print((residuals[-1]/residuals[0])**(1.0/(len(residuals)-1)))
 ```
 
 which gives (approximately), 
 
 ```
-.15
+.12
 ```
 
 in this case.  Not bad.  Now with CG acceleration we do
@@ -102,13 +102,13 @@ x = ml.solve(b=b,x0=x0,tol=1e-10,residuals=residuals,accel='cg')
 which gives a geometric convergence factor of 
 
 ```python
-(residuals[-1]/residuals[0])**(1.0/len(residuals))
+print((residuals[-1]/residuals[0])**(1.0/(len(residuals)-1)))
 ```
 
 which gives (approximately)
 
 ```
-0.07
+0.05
 ```
 
 Plotting the residuals
@@ -127,18 +127,22 @@ import scipy
 import numpy
 import pyamg
 import matplotlib.pyplot as plt
+
 stencil = [ [-1,-1,-1],[-1,8,-1],[-1,-1,-1] ]
 A = pyamg.gallery.stencil_grid(stencil, (1000,1000), dtype=float, format='csr')
 B = numpy.ones((A.shape[0],1))
+
 ml = pyamg.smoothed_aggregation_solver(A,B,max_coarse=10)
 print(ml)
+
 residuals=[]
 b = numpy.random.rand(A.shape[0],1)
 x0 = numpy.random.rand(A.shape[0],1)
 x = ml.solve(b=b,x0=x0,tol=1e-10,residuals=residuals)
-(residuals[-1]/residuals[0])**(1.0/len(residuals))
+print((residuals[-1]/residuals[0])**(1.0/(len(residuals)-1)))
 x = ml.solve(b=b,x0=x0,tol=1e-10,residuals=residuals,accel='cg')
-(residuals[-1]/residuals[0])**(1.0/len(residuals))
+print((residuals[-1]/residuals[0])**(1.0/(len(residuals)-1)))
+
 plt.semilogy(residuals/residuals[0],'o-')
 plt.xlabel('iterations')
 plt.ylabel('normalized residual')
