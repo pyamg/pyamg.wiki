@@ -8,38 +8,35 @@ import pyamg
 import matplotlib.pyplot as plt
 ```
 
-Let's look at the 2D Q1 discretization of the Poisson problem.  Create a stencil and the matrix
+Let's look at a 2D Q1 discretization of the Poisson problem.  Create a stencil and the matrix with
 
 ```python
-stencil = [ [-1,-1,-1],[-1,8,-1],[-1,-1,-1] ]
-A = pyamg.gallery.stencil_grid(stencil, (1000,1000), dtype=float, format='csr')
+stencil = [[-1, -1, -1], [-1, 8, -1], [-1, -1, -1]]
+A = pyamg.gallery.stencil_grid(stencil, (1000, 1000), dtype=float, format='csr')
 ```
 
-Now check out the matrix
+From this, print out a few properties of the matrix:
 
 ```python
-A.nnz       # Number of nonzeros
-A.shape     # Matrix dimensions
-A.tocsr()   # Return A in Compressed Sparse Row (CSR)
-A.tocsc()   # Return A in Compressed Sparse Column (CSC)
-A.tocoo()   # Return A in Coordinate (COO) format
-A.T         # Return the transpose of A
+print(f'Number of nonzeros: {A.nnz} \n'
+      f'Shape of the matrix: {A.shape[0]} x {A.shape[1]} \n'
+      f'Format of the matrix: {A.format}\n')
 ```
 
-Construct standard aggregation for A.  Aggregation is one phase of AMG based on Smoothed Aggregation (SA).
+Construct standard aggregation for `A`.  Aggregation is one phase of AMG based on Smoothed Aggregation (SA).
 
 ```python
 Agg = pyamg.aggregation.standard_aggregation(A)
 ```
 
-One can do a lot with this Agg (e.g. visualize, construct full solver, ...).  Or we could build a multigrid hierarchy directly with
+One can do a lot with this `Agg` (e.g. visualize, construct full solver).  Or we can build a multigrid hierarchy directly with
 
 ```python
-B = numpy.ones((A.shape[0],1))
-ml = pyamg.smoothed_aggregation_solver(A,B,max_coarse=10)
+B = numpy.ones((A.shape[0], 1))
+ml = pyamg.smoothed_aggregation_solver(A, B, max_coarse=10)
 ```
 
-This tells PyAMG to create an SA hierarchy using A, a near-null space vector B of ones, and to coarsen until the system has 10 degrees-of-freedom.
+This tells PyAMG to create an SA hierarchy using `A`, a near-null space vector `B` of ones, and to coarsen until the system has 10 degrees-of-freedom.
 
 Now print the details of the multilevel object:
 
@@ -65,20 +62,20 @@ Coarse Solver:        'pinv2'
     6            4           16 [ 0.00%] 
 ```
 
-Here we can see that 7 levels are constructed until a coarse level of 4 dof (`max_coarse=10`) is achieved. The operator complexity (i.e., the sum of the nnz in the operator over all levels divided by the nnz in the fine level operator) is moderately low, and the grid complexity (i.e., the sum of the number of dof on all levels divided by the number of dof on the fine level) is low.  Also, the coarsest level solver is set to be application of the pseudo-inverse (`pinv2`).
+Here we can see that seven levels are constructed until a coarse level of 4 unknowns (`max_coarse=10`) is achieved. The operator complexity (i.e., the sum of the `nnz` in the operator over all levels divided by the `nnz` in the fine level operator) is moderately low, and the grid complexity (i.e., the sum of the number of unknowns on all levels divided by the number of unknowns on the fine level) is low.  Also, the coarsest level solver is the pseudo-inverse (`pinv2`).
 
-Now, we can initialize a place-holder for the residual history, a right-hand-side for Ax=b, and an initial guess x0:
+Now, we can initialize a place-holder for the residual history, a right-hand-side for `Ax=b`, and an initial guess `x0`:
 
 ```python
-residuals=[]
-b = numpy.random.rand(A.shape[0],1)
-x0 = numpy.random.rand(A.shape[0],1)
+residuals = []
+b = numpy.random.rand(A.shape[0])
+x0 = numpy.random.rand(A.shape[0])
 ```
 
-Now, let's finally solve to a tolerance of 1e-10
+Now, let's finally solve to a tolerance of `1e-10`:
 
 ```python
-x = ml.solve(b=b,x0=x0,tol=1e-10,residuals=residuals)
+x = ml.solve(b=b, x0=x0, tol=1e-10, residuals=residuals)
 ```
 
 How well did we do?  Let's look at the geometric convergence factor:
@@ -93,10 +90,10 @@ which gives (approximately),
 .12
 ```
 
-in this case.  Not bad.  Now with CG acceleration we do
+in this case.  Then with CG acceleration we add `accel='cg'`:
 
 ```python
-x = ml.solve(b=b,x0=x0,tol=1e-10,residuals=residuals,accel='cg')
+x = ml.solve(b=b, x0=x0, tol=1e-10, residuals=residuals, accel='cg')
 ```
 
 which gives a geometric convergence factor of 
@@ -114,7 +111,7 @@ which gives (approximately)
 Plotting the residuals
 
 ```python
-plt.semilogy(residuals/residuals[0],'o-')
+plt.semilogy(residuals/residuals[0], 'o-')
 plt.xlabel('iterations')
 plt.ylabel('normalized residual')
 plt.show()
@@ -128,22 +125,28 @@ import numpy
 import pyamg
 import matplotlib.pyplot as plt
 
-stencil = [ [-1,-1,-1],[-1,8,-1],[-1,-1,-1] ]
-A = pyamg.gallery.stencil_grid(stencil, (1000,1000), dtype=float, format='csr')
-B = numpy.ones((A.shape[0],1))
+stencil = [[-1, -1, -1], [-1, 8, -1], [-1, -1, -1]]
+A = pyamg.gallery.stencil_grid(stencil, (1000, 1000), dtype=float, format='csr')
 
-ml = pyamg.smoothed_aggregation_solver(A,B,max_coarse=10)
+print(f'Number of nonzeros: {A.nnz} \n'
+      f'Shape of the matrix: {A.shape[0]} x {A.shape[1]} \n'
+      f'Format of the matrix: {A.format}\n')
+
+B = numpy.ones((A.shape[0], 1))
+ml = pyamg.smoothed_aggregation_solver(A, B, max_coarse=10)
 print(ml)
 
-residuals=[]
-b = numpy.random.rand(A.shape[0],1)
-x0 = numpy.random.rand(A.shape[0],1)
-x = ml.solve(b=b,x0=x0,tol=1e-10,residuals=residuals)
-print((residuals[-1]/residuals[0])**(1.0/(len(residuals)-1)))
-x = ml.solve(b=b,x0=x0,tol=1e-10,residuals=residuals,accel='cg')
+residuals = []
+b = numpy.random.rand(A.shape[0])
+x0 = numpy.random.rand(A.shape[0])
+
+x = ml.solve(b=b, x0=x0, tol=1e-10, residuals=residuals)
 print((residuals[-1]/residuals[0])**(1.0/(len(residuals)-1)))
 
-plt.semilogy(residuals/residuals[0],'o-')
+x = ml.solve(b=b, x0=x0, tol=1e-10, residuals=residuals, accel='cg')
+print((residuals[-1]/residuals[0])**(1.0/(len(residuals)-1)))
+
+plt.semilogy(residuals/residuals[0], 'o-')
 plt.xlabel('iterations')
 plt.ylabel('normalized residual')
 plt.show()
